@@ -74,5 +74,5 @@ export const SLOTS: Record<DrawingId, Slot[]> = {
   coronary: [at(0, 0.3, 'right'), at(1, 0.22, 'left'), at(0, 0.66, 'right'), at(1, 0.74, 'left')],
   capsule: [at(0.1, 0.12, 'down'), at(0.4, 0.06, 'down'), at(0.56, 0.94, 'up'), at(0.92, 0.88, 'up')],
   saddle: [at(0.17, 0.08, 'down'), at(0.46, 0.04, 'down'), at(0.36, 0.96, 'up'), at(0.76, 0.96, 'up')],
-  eye: [at(0, 0.28, 'right'), at(1, 0.24, 'left'), at(0, 0.7, 'right'), at(1, 0.72, 'left')],
+  eye: [at(0, 0.28, 'right'), at(1, 0.24, 'left'), at(0, 0.86, 'right'), at(1, 0.76, 'left')],
 };

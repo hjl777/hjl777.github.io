@@ -16,6 +16,7 @@ await page.goto(origin);
 const stills = await page.evaluate(async () => {
   const { createEngine, FACE } = await import('/src/ascii/engine.ts');
   const { FORMS } = await import('/src/ascii/forms.ts');
+  const { tinted } = await import('/src/ascii/stains.ts');
   await document.fonts.load(`500 20px ${FACE}`);
   const engine = createEngine();
   const out = {};
@@ -31,7 +32,8 @@ const stills = await page.evaluate(async () => {
       engine.frame({
         a: name, b: name, mix: 0, yaw: f.yaw, pitch: f.pitch, cols, rows, cw, ch, px: 10,
         half: [(h * cols * cw) / (rows * ch), h], cen: f.cen, set: 1, look: f,
-        dark: theme === 'dark',
+        dye: 0,
+        grounds: [{ tones: tinted('crimson', theme === 'dark'), x: 0, y: 0, r: Infinity }],
       });
       still[theme] = engine.text(cols);
     }

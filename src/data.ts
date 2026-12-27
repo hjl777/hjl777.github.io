@@ -28,6 +28,8 @@ export interface Publication {
 // The ASCII drawings. Their geometry lives in src/ascii; only the text
 // alternatives are copy.
 export type DrawingId = 'heart' | 'capsule' | 'saddle' | 'brain' | 'coronary' | 'eye';
+// The colour a project floods the page with; the shades live in src/ascii/stains.ts.
+export type StainId = 'amber' | 'green' | 'cobalt' | 'crimson' | 'eosin';
 
 export interface Project {
   id: string;
@@ -37,6 +39,7 @@ export interface Project {
   shortTitle?: string;
   summary?: string;
   drawing: DrawingId;
+  stain: StainId;
   keywords: string[];
   // Switches the drawing between the outcomes a project covers.
   outcomes?: { label: string; drawing: DrawingId }[];
@@ -226,6 +229,8 @@ export const siteCopy = {
   toDark: 'Dark mode',
   toLight: 'Light mode',
   keywordsLabel: 'Keywords',
+  stain: 'Show color',
+  wash: 'Hide color',
   projects: {
     allCta: 'All projects',
     caseStudyLabel: 'Case study',
@@ -256,14 +261,14 @@ export const siteCopy = {
 // Text alternatives for the ASCII drawings.
 export const drawings: Record<DrawingId, string> = {
   heart:
-    'A human heart seen from the front, drawn in text characters, with the coronary arteries in red.',
+    'A human heart seen from the front, drawn in text characters, with the coronary arteries marked.',
   capsule:
     'A drug capsule opened in two, its granules between the halves, drawn in text characters.',
   saddle: 'A saddle surface with its coordinate grid, drawn in text characters.',
   brain:
     'A human brain from the side with its folds, cerebellum and brainstem, drawn in text characters.',
   coronary:
-    'The coronary artery tree without the heart, rising to the root of the aorta, drawn in red text characters.',
+    'The coronary artery tree without the heart, rising to the root of the aorta, drawn in text characters.',
   eye: 'A human eye cut in half to show the lens, the retinal vessels and the optic nerve, drawn in text characters.',
 };
 
@@ -591,6 +596,7 @@ export const projects: Project[] = [
     id: 'proj-regutrial',
     shortTitle: 'ReguTrial AI',
     drawing: 'capsule',
+    stain: 'amber',
     keywords: ['Multi-agent', 'LLMs', 'FDA and MFDS guidance', 'Cited evidence'],
     title: 'ReguTrial AI: Multi-Agent Review of Clinical-Trial Protocols',
     period: '2026 – Present',
@@ -617,6 +623,7 @@ export const projects: Project[] = [
     summary:
       'A LangGraph-based multi-agent workflow to constrain a VLM toward verifiable reasoning. The research powers a live AI problem-bank platform for Korean mathematics teachers.',
     drawing: 'saddle',
+    stain: 'green',
     keywords: ['Multi-agent VLM', 'LangGraph', 'Knowledge graph', 'OCR'],
     figure: {
       src: '/projects/defines-home.png',
@@ -686,6 +693,7 @@ export const projects: Project[] = [
     summary:
       'PEFT and soft prompting with only 0.78 to 0.94% of full fine-tuning’s trainable parameters. The approach improved on lightweight baselines but remained below full fine-tuning.',
     drawing: 'brain',
+    stain: 'cobalt',
     keywords: ['PEFT', 'Soft prompting', 'KG-RAG', 'Physics ontology'],
     figure: {
       src: '/projects/llm-performance.png',
@@ -752,6 +760,7 @@ export const projects: Project[] = [
     summary:
       'Refines vessel contours, locates bifurcations, and measures vessel diameters in millimeters. Murray’s law served as a physiological consistency check (R² > 0.8 on more than 1,190 screened bifurcations).',
     drawing: 'coronary',
+    stain: 'crimson',
     keywords: ['Contour refinement', 'Centerlines', 'Bifurcations', 'Diameter in mm'],
     figure: {
       src: '/projects/qca-angiogram.webp',
@@ -831,6 +840,7 @@ export const projects: Project[] = [
     summary:
       'ML risk models for neurodegenerative, cardiovascular, and diabetic-retinopathy outcomes in T2D patients, derived and externally validated across two independent Korean cohorts.',
     drawing: 'eye',
+    stain: 'eosin',
     keywords: ['XGBoost', 'SHAP', 'External validation', 'Two Korean cohorts'],
     outcomes: [
       { label: 'Neurodegenerative', drawing: 'brain' },

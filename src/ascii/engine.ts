@@ -1,5 +1,6 @@
 import { FORMS, type Look } from './forms';
 import type { DrawingId } from '../data';
+import type { Tones } from './stains';
 
 // One WebGL2 context draws every figure. The first pass sends 2x4 rays per
 // character cell through a baked distance volume. A character is then chosen
@@ -10,6 +11,9 @@ const LINE = "/\\|-_()'`.,+@";
 const GLYPHS = [...new Set(RAMP + LINE)].join('');
 const GLYPH_ID = Object.fromEntries([...GLYPHS].map((s, i) => [s, i])) as Record<string, number>;
 export const FACE = '"Geist Mono Variable", monospace';
+
+// How many grounds one frame can show: paper and floods still spreading.
+const GROUNDS = 6;
 
 const VERTEX = `#version 300 es
 void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}`;
@@ -43,21 +47,25 @@ void main(){
   float m=mat(p-n*.004);
   o1=vec4(floor(dep*255.)/255.,fract(dep*255.),m,ao);
 }`;
+// Second pass. Each cell brings its character, colour class, ground and whether
+// it has been set. Under the characters the form is printed in flat tones, cut
+// from the first pass and therefore sharper than the cells.
+const SLOTS_PER_GROUND = 7; // ink, mid, art, shade, body, lit, vein
 const SET = `#version 300 es
-precision highp float;uniform sampler2D G,F;uniform vec2 cell;uniform float H;uniform vec3 ink,mid,art;out vec4 o;
+precision highp float;uniform sampler2D G,F,L,M;uniform vec2 cell,grid;uniform float H,dye;uniform vec3 pal[${SLOTS_PER_GROUND * GROUNDS}];out vec4 o;
 void main(){vec2 p=vec2(gl_FragCoord.x,H-gl_FragCoord.y);ivec2 c=ivec2(p/cell);vec4 g=texelFetch(G,c,0);int i=int(g.r*255.+.5);
- ivec2 f=ivec2(mod(p,cell));float a=texelFetch(F,ivec2(i*int(cell.x)+f.x,f.y),0).a;int k=int(g.g*255.+.5);vec3 col=k==2?art:k==1?mid:ink;o=vec4(col*a,a);}`;
+ ivec2 f=ivec2(mod(p,cell));float a=texelFetch(F,ivec2(i*int(cell.x)+f.x,f.y),0).a;int b=int(g.b*255.+.5),q=(b>>1)*${SLOTS_PER_GROUND};
+ vec3 col=pal[q+int(g.g*255.+.5)];
+ vec2 uv=gl_FragCoord.xy/(cell*grid);vec4 l=texture(L,uv);float w=fwidth(l.a)*.7+.02;float on=smoothstep(.5-w,.5+w,l.a)*float(b&1)*(q==0?dye:1.);
+ float lum=l.r/max(l.a,.01),e=fwidth(lum)*.7+.012;
+ vec3 flat_=mix(mix(pal[q+3],pal[q+4],smoothstep(.3-e,.3+e,lum)),pal[q+5],smoothstep(.62-e,.62+e,lum));
+ flat_=mix(flat_,pal[q+6],smoothstep(.74,.82,texture(M,uv).b/max(l.a,.01)));
+ o=vec4(mix(flat_*on,col,a),max(on,a));}`;
 
 // Cell colour classes, as the SET shader reads them.
 const INK = 0;
 const MID = 1;
 const ARTERY = 2;
-
-type Rgb = [number, number, number];
-const PALETTE: Record<'light' | 'dark', { ink: Rgb; mid: Rgb; art: Rgb }> = {
-  light: { ink: [0.075, 0.085, 0.1], mid: [0.2, 0.225, 0.25], art: [0.72, 0.13, 0.1] },
-  dark: { ink: [0.93, 0.945, 0.955], mid: [0.76, 0.785, 0.81], art: [0.98, 0.45, 0.39] },
-};
 
 interface TypeCase {
   texture: WebGLTexture;
@@ -85,8 +93,11 @@ export interface Frame {
   cen: number[];
   set: number; // 0..1, how many characters have been set
   look: Look;
-  dark: boolean;
+  // Oldest first; each covers a disc of the drawing, in canvas pixels.
+  grounds: { tones: Tones; x: number; y: number; r: number }[];
+  dye: number; // 0..1, strength of the light staining on paper
   leaders?: Leader[];
+  blanks?: [left: number, top: number, right: number, bottom: number][]; // cells kept clear
 }
 // A run of characters from a keyword to the drawing, in cells.
 export interface Leader {
@@ -239,10 +250,15 @@ export function createEngine() {
   let out = new Uint8Array(0); // glyph, colour class
 
   function choose(s: Frame, tc: TypeCase) {
-    const { cols, rows, dark } = s;
+    const { cols, rows } = s;
+    let dark = false; // set for each cell from the ground it stands on
+    let lift = 0;
     const { solid = true, groove = false } = s.look;
     // Light paper: shade is ink. Dark paper: light is ink, so no lift is needed.
-    const lift = dark ? 0 : (s.look.lift ?? 0);
+    const readAs = (night: boolean) => {
+      dark = night;
+      lift = night ? 0 : (s.look.lift ?? 0);
+    };
     const W = cols * 2;
     const H = rows * 4;
     if (Z.length !== W * H) Z = new Float32Array(W * H);
@@ -305,6 +321,12 @@ export function createEngine() {
     for (let cy = 0; cy < rows; cy++) {
       for (let cx = 0; cx < cols; cx++) {
         const o = (cy * cols + cx) * 4;
+        let ground = s.grounds.length - 1;
+        for (; ground > 0; ground--) {
+          const { x, y, r } = s.grounds[ground];
+          if (Math.hypot((cx + 0.5) * s.cw - x, (cy + 0.5) * s.ch - y) < r) break;
+        }
+        readAs(s.grounds[ground].tones.night);
         let cov = 0, lum = 0, ves = 0, pig = 0;
         let e = 0, ex = 0, ey = 0, py = 0, open = 0, near = 99;
         for (let j = 0; j < 4; j++) {
@@ -336,6 +358,7 @@ export function createEngine() {
         }
         let g = GLYPH_ID[' '];
         let c = INK;
+        let set = 1;
         if (cov) {
           lum /= cov;
           const vessel = ves > 0 && ves * 2 >= cov;
@@ -345,6 +368,7 @@ export function createEngine() {
               (cy / rows) * 0.36
             : 0;
           const on = s.set >= 1 || order < s.set;
+          set = on ? 1 : 0;
           if (e >= 2 && (cov >= 3 || e === cov) && !(vessel && !solid && cov > 5)) {
             // Contour stroke along the tangent.
             const L = Math.hypot(ex, ey) || 1;
@@ -384,7 +408,18 @@ export function createEngine() {
         }
         out[o] = g;
         out[o + 1] = c;
+        out[o + 2] = ground * 2 + set;
         out[o + 3] = 255;
+      }
+    }
+
+    for (const [left, top, right, bottom] of s.blanks ?? []) {
+      for (let y = Math.max(0, top); y < Math.min(rows, bottom); y++) {
+        for (let x = Math.max(0, left); x < Math.min(cols, right); x++) {
+          const o = (y * cols + x) * 4;
+          out[o] = GLYPH_ID[' '];
+          out[o + 2] &= ~1;
+        }
       }
     }
 
@@ -423,6 +458,11 @@ export function createEngine() {
     gl.deleteFramebuffer(fb);
     targets.forEach((t) => gl.deleteTexture(t));
     targets = [texture2d(w, h, null), texture2d(w, h, null)];
+    for (const t of targets) {
+      gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    }
     fb = gl.createFramebuffer();
     gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
     targets.forEach((t, i) =>
@@ -499,10 +539,20 @@ export function createEngine() {
     gl!.uniform1i(q.F, 1);
     gl!.uniform2f(q.cell, s.cw, s.ch);
     gl!.uniform1f(q.H, h);
-    const palette = PALETTE[s.dark ? 'dark' : 'light'];
-    gl!.uniform3fv(q.ink, palette.ink);
-    gl!.uniform3fv(q.mid, palette.mid);
-    gl!.uniform3fv(q.art, palette.art);
+    targets.forEach((t, i) => {
+      gl!.activeTexture(gl!.TEXTURE2 + i);
+      gl!.bindTexture(gl!.TEXTURE_2D, t);
+    });
+    gl!.uniform1i(q.L, 2);
+    gl!.uniform1i(q.M, 3);
+    gl!.uniform2f(q.grid, s.cols, s.rows);
+    gl!.uniform1f(q.dye, s.dye);
+    gl!.uniform3fv(
+      q['pal[0]'],
+      s.grounds.flatMap(({ tones: t }) =>
+        [t.ink, t.mid, t.art, t.shade, t.body, t.lit, t.vein].flat(),
+      ),
+    );
     gl!.drawArrays(gl!.TRIANGLES, 0, 3);
     return true;
   }
@@ -527,5 +577,5 @@ export function createEngine() {
   };
 
   const has = (name: DrawingId) => name in volumes;
-  return { cv, load, has, frame, text };
+  return { cv, load, has, frame, text, grounds: GROUNDS };
 }

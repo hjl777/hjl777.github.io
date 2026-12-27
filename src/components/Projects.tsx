@@ -3,29 +3,39 @@ import { Link } from 'react-router-dom';
 import { projects, siteCopy, type Project } from '../data';
 import { range } from '../lib/format';
 import { markProjectEnter, markSharedEnter } from '../lib/motion';
-import AsciiDrawing from './AsciiDrawing';
+import AsciiDrawing, { StainButton, type Drop } from './AsciiDrawing';
 
-function Entry({ p }: { p: Project }) {
+interface Staining {
+  stained: string | null;
+  onStain: (id: string, at: Drop) => void;
+}
+
+function Entry({ p, stained, onStain }: { p: Project } & Staining) {
   const [form, setForm] = useState(p.drawing);
   const to = `/projects/${p.id}`;
+  const on = stained === p.id;
+  const drop = (at: Drop) => onStain(p.id, at);
 
   return (
     <article id={p.id} className="entry">
-      <AsciiDrawing form={form} keywords={p.keywords} />
-      {p.outcomes && (
-        <div className="outcomes" role="group" aria-label={siteCopy.projects.outcomesLabel}>
-          {p.outcomes.map((o) => (
-            <button
-              key={o.drawing}
-              type="button"
-              aria-pressed={form === o.drawing}
-              onClick={() => setForm(o.drawing)}
-            >
-              {o.label}
-            </button>
-          ))}
-        </div>
-      )}
+      <AsciiDrawing form={form} stain={p.stain} on={on} onStain={drop} keywords={p.keywords} />
+      <div className="tools">
+        <StainButton stain={p.stain} on={on} name={p.shortTitle ?? p.title} onStain={drop} />
+        {p.outcomes && (
+          <div className="outcomes" role="group" aria-label={siteCopy.projects.outcomesLabel}>
+            {p.outcomes.map((o) => (
+              <button
+                key={o.drawing}
+                type="button"
+                aria-pressed={form === o.drawing}
+                onClick={() => setForm(o.drawing)}
+              >
+                {o.label}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
       <div className="entry-text">
         <h2 style={{ viewTransitionName: `project-title-${p.id}` } as CSSProperties}>
           <Link to={to} viewTransition onClick={markProjectEnter}>
@@ -66,11 +76,11 @@ function Entry({ p }: { p: Project }) {
   );
 }
 
-export default function Projects() {
+export default function Projects(staining: Staining) {
   return (
     <div id="projects">
       {projects.map((p) => (
-        <Entry key={p.id} p={p} />
+        <Entry key={p.id} p={p} {...staining} />
       ))}
       <p className="after">
         <Link to="/projects" viewTransition onClick={markSharedEnter} className="line">

@@ -1,7 +1,9 @@
-import type { DrawingId } from '../data';
+import type { DrawingId, StainId } from '../data';
 import { isDark, onThemeChange } from '../lib/theme';
 import { createEngine, FACE, type Engine, type Leader } from './engine';
+import { layers, onPour, radius, spreading } from './flood';
 import { CORNERS, FORMS, SLOTS, type Form } from './forms';
+import { flooded, tinted } from './stains';
 
 // Drives every ASCII drawing on the page. Loaded after the first text is on
 // screen; until then, and wherever WebGL2 is missing, the text stills stay.
@@ -9,8 +11,9 @@ import { CORNERS, FORMS, SLOTS, type Form } from './forms';
 
 const SET_MS = 640;
 const LEAD_MS = 320;
+const DYE_MS = 900;
 const START_YAW = -0.42; // drawings arrive a little turned, then settle
-const NARROW = 640;
+const NARROW = 800;
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -18,11 +21,12 @@ const clamp = (x: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, x
 
 interface Labels {
   leaders: Omit<Leader, 'length'>[];
+  blanks: [number, number, number, number][];
   // Share of the plate, on each axis, left for the drawing.
   roomX: number;
   roomY: number;
 }
-const NO_LABELS: Labels = { leaders: [], roomX: 1, roomY: 1 };
+const NO_LABELS: Labels = { leaders: [], blanks: [], roomX: 1, roomY: 1 };
 /** Half the height of the view, in model units, that keeps a form in its room. */
 const viewHeight = (f: Form, aspect: number, room: { roomX: number; roomY: number }) =>
   Math.max(f.h / room.roomY, f.w / (aspect * room.roomX)) * 1.04;
@@ -32,6 +36,7 @@ interface Plate {
   cv: HTMLCanvasElement;
   g: CanvasRenderingContext2D;
   form: DrawingId;
+  stain: StainId; // tints the drawing while the page is paper
   labels: Labels;
   morph: { to: DrawingId; labels: Labels; t0: number } | null;
   want: DrawingId;
@@ -42,6 +47,8 @@ interface Plate {
   setFrom: number | null;
   lead: number;
   leadFrom: number | null;
+  dye: number;
+  dyeFrom: number | null;
   settling: number | null; // seconds since the plate began turning to its rest pose
   inView: boolean;
   seen: boolean;
@@ -104,7 +111,7 @@ function place(p: Plate, form: DrawingId): Labels {
   let marginX = 0;
   let marginY = 0;
   shown.forEach((li, i) => {
-    if (across(slots[i])) marginX = Math.max(marginX, li.offsetWidth + 24);
+    if (across(slots[i])) marginX = Math.max(marginX, li.offsetWidth * 0.62);
     else marginY = Math.max(marginY, li.offsetHeight + 30);
   });
   const room = { roomX: (span - 2 * marginX) / W, roomY: 1 - (2 * marginY) / H };
@@ -114,6 +121,7 @@ function place(p: Plate, form: DrawingId): Labels {
   const h0 = viewHeight(f, W / H, room);
   const tall = Math.min(1, (f.h * 1.04) / h0);
   const wide = Math.min(1, (f.w * 1.04 * H) / (h0 * W));
+  const blanks: Labels['blanks'] = [];
   const leaders = shown.map((li, i) => {
     const slot = slots[i];
     const w = li.offsetWidth;
@@ -130,6 +138,7 @@ function place(p: Plate, form: DrawingId): Labels {
     const col = (px: number) => (px - left0) / cw;
     const row = (py: number) => (py - top0) / ch;
     const reach = Math.floor(w / 2 / cw) - 1;
+    blanks.push([Math.floor(col(x)), Math.floor(row(y)), Math.ceil(col(x + w)), Math.ceil(row(y + h))]);
     switch (slot.run) {
       case 'right':
         return { col: Math.ceil(col(x + w + 6)), row: Math.floor(row(y + h / 2)), dx: 1, dy: 0, reach: 0 };
@@ -141,7 +150,7 @@ function place(p: Plate, form: DrawingId): Labels {
         return { col: Math.floor(col(x + w / 2)), row: Math.floor(row(y)) - 1, dx: 0, dy: -1, reach };
     }
   });
-  return { leaders, ...room };
+  return { leaders, blanks, ...room };
 }
 
 function draw(p: Plate, now: number) {
@@ -155,6 +164,16 @@ function draw(p: Plate, now: number) {
     viewHeight(b, aspect, p.morph?.labels ?? p.labels),
     t,
   );
+  // Floods reach the drawing in canvas pixels, from wherever they were poured.
+  const box = spreading() ? p.cv.getBoundingClientRect() : null;
+  const grounds = layers()
+    .slice(-engine.grounds)
+    .map((q, i) => ({
+      tones: q.ground ? flooded(q.ground) : tinted(p.stain, isDark()),
+      x: box ? (q.x - box.left) * p.dpr : 0,
+      y: box ? (q.y - box.top) * p.dpr : 0,
+      r: i ? radius(q, now) * p.dpr : Infinity,
+    }));
   const drawn = engine.frame({
     a: p.form,
     b: p.morph?.to ?? p.form,
@@ -170,7 +189,9 @@ function draw(p: Plate, now: number) {
     cen: a.cen.map((q, i) => lerp(q, b.cen[i], t)),
     set: p.set,
     look: t > 0.5 ? b : a,
-    dark: isDark(),
+    grounds,
+    dye: p.dye,
+    blanks: p.lead > 0 ? p.labels.blanks : [],
     leaders: p.lead > 0 ? p.labels.leaders.map((l) => ({ ...l, length: p.lead })) : [],
   });
   if (!drawn) return false;
@@ -194,6 +215,12 @@ function tick(now: number) {
   for (const p of plates) {
     if (!p.inView || !engine?.has(p.form)) continue; // show() wakes it on arrival
     let busy = false;
+    if (spreading()) p.dirty = busy = true;
+    if (p.seen && p.dye < 1) {
+      p.dyeFrom ??= now;
+      p.dye = reduced.matches ? 1 : Math.min(1, (now - p.dyeFrom) / DYE_MS);
+      p.dirty = busy = true;
+    }
     if (p.seen && p.set < 1) {
       p.setFrom ??= now;
       p.set = reduced.matches ? 1 : Math.min(1, (now - p.setFrom) / SET_MS);
@@ -382,6 +409,7 @@ const reading = new IntersectionObserver(
 );
 
 onThemeChange(redraw);
+onPour(redraw);
 document.addEventListener('visibilitychange', () => {
   last = performance.now();
   kick();
@@ -443,17 +471,18 @@ export interface Handle {
 export async function attach(
   el: HTMLElement,
   form: DrawingId,
+  stain: StainId,
   { first = false } = {},
 ): Promise<Handle | null> {
   const cv = el.querySelector('canvas');
   const g = cv?.getContext('2d');
   if (!cv || !g || !(await begin())) return null;
   const p: Plate = {
-    el, cv, g, form, want: form, labels: NO_LABELS, morph: null,
+    el, cv, g, form, stain, want: form, labels: NO_LABELS, morph: null,
     yaw: reduced.matches ? 0 : START_YAW, pitch: 0, spin: 0,
     // The first drawing replaces its still at once; the others set themselves.
     set: first ? 1 : 0, setFrom: null, lead: 0, leadFrom: null,
-    settling: null, inView: false, seen: false, drag: false, dirty: true,
+    dye: 0, dyeFrom: null, settling: null, inView: false, seen: false, drag: false, dirty: true,
     cols: 0, rows: 0, cw: 6, ch: 11, px: 10, dpr: 1,
   };
   plates.add(p);

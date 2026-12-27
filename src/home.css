@@ -1,17 +1,35 @@
-/* Atlas: white page, near-black ink, one artery red. See DESIGN.md. */
+/* Atlas: white page, near-black ink, one artery red. See DESIGN.md.
+   A stain floods the page from src/ascii/flood.ts, which overrides the text
+   colours below. They are registered so that a block and everything in it can
+   change colour together when the edge of the flood reaches it. */
+@property --ink {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #14171a;
+}
+@property --quiet {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #646b72;
+}
+@property --accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #b8211a;
+}
 .home {
   --paper: #fff;
   --ink: #14171a;
   --quiet: #646b72;
   --tone: #f3f5f7;
-  --artery: #b8211a;
+  --accent: #b8211a;
 }
 .dark .home {
   --paper: #0f1214;
   --ink: #e8ebed;
   --quiet: #9aa2a9;
   --tone: #e4e8eb; /* figures are drawn on white, so their plate stays light */
-  --artery: #fa7363;
+  --accent: #fa7363;
 }
 html:has(.home) {
   scroll-padding-top: 0;
@@ -35,17 +53,56 @@ html.dark:has(.home) body {
   font: 400 16px/1.5 'Geist Variable', 'Helvetica Neue', Arial, sans-serif;
   font-feature-settings: normal;
   overflow-wrap: break-word;
+  isolation: isolate;
+}
+.flood,
+.flood > div {
+  position: fixed;
+  inset: 0;
+  height: 100lvh;
+}
+.flood {
+  z-index: -1;
+  pointer-events: none;
+}
+.side-name > *,
+.side-role,
+.index > a,
+.index li,
+.side-reach > *,
+.drawing pre,
+.keys li,
+#home > .stain,
+.entry-text > *,
+.tools > *,
+.home figcaption,
+.after > *,
+.part {
+  color: var(--ink);
+  transition: --ink 120ms linear var(--wait, 0ms), --quiet 120ms linear var(--wait, 0ms),
+    --accent 120ms linear var(--wait, 0ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .home * {
+    transition: none !important;
+  }
 }
 .home ::selection {
   background: var(--ink);
   color: var(--paper);
 }
+.home[data-ground='night'] ::selection {
+  color: #14171a;
+}
+.home[data-ground='day'] ::selection {
+  color: #fff;
+}
 .home a:hover,
 .home button:hover {
-  color: var(--artery);
+  color: var(--accent);
 }
 .home :where(a, button):focus-visible {
-  outline: 2px solid var(--artery);
+  outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
 .home h1,
@@ -136,8 +193,8 @@ html.dark:has(.home) body {
 .drawing-first {
   height: min(116vw, max(100dvh - 190px, 340px));
 }
-.drawing[data-live] {
-  cursor: grab;
+.drawing {
+  cursor: var(--drop);
 }
 .drawing[data-held] {
   cursor: grabbing;
@@ -157,7 +214,7 @@ html.dark:has(.home) body {
   display: block;
 }
 .drawing[data-live] pre {
-  display: none;
+  display: none !important; /* over the choice of still below */
 }
 .home pre {
   font-family: 'Geist Mono Variable', monospace;
@@ -168,13 +225,16 @@ html.dark:has(.home) body {
 }
 .home pre i {
   font-style: normal;
-  color: var(--artery);
+  color: var(--accent);
 }
+/* Which still reads right depends on what it stands on, not on the theme. */
 .only-dark,
-.dark .only-light {
+.dark .home:not([data-ground='day']) .only-light,
+.home[data-ground='night'] .only-light {
   display: none;
 }
-.dark .only-dark {
+.dark .home:not([data-ground='day']) .only-dark,
+.home[data-ground='night'] .only-dark {
   display: block;
 }
 
@@ -205,18 +265,17 @@ html.dark:has(.home) body {
   left: 0;
   top: 0;
   width: max-content;
-  background: var(--paper);
   opacity: 0;
 }
 .drawing[data-labelled] .keys li {
   opacity: 1;
-  transition: opacity 320ms ease-out;
+  transition: opacity 320ms ease-out, --ink 120ms linear var(--wait, 0ms);
 }
 
 /* ── Projects ────────────────────────────────────── */
 .entry {
-  padding-top: 96px;
-  scroll-margin-top: -72px;
+  padding-top: 72px;
+  scroll-margin-top: -48px;
 }
 .entry-text {
   max-width: 39rem;
@@ -234,11 +293,38 @@ html.dark:has(.home) body {
   margin: -8px 0;
   padding: 8px 0;
 }
+.tools,
 .outcomes {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 22px;
+}
+.tools {
+  gap: 4px 40px;
   margin-top: 16px;
+}
+/* The colour itself, then the word for it. */
+.stain {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+}
+.stain i {
+  width: 14px;
+  height: 14px;
+  outline: 1px solid var(--ink);
+}
+#home {
+  position: relative;
+}
+#home > .stain {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+}
+#home[data-pointed] > .stain {
+  visibility: hidden; /* it belongs to the heart, which is not showing */
 }
 .outcomes button {
   padding: 8px 0;
@@ -407,8 +493,13 @@ html.dark:has(.home) body {
     min-height: 480px;
   }
   .drawing-first {
+    width: calc(100vw - 348px); /* past the text's measure, to the window's edge */
     height: 100dvh;
     min-height: 520px;
+  }
+  #home > .stain {
+    bottom: 18px;
+    font-size: 14px;
   }
   .entry {
     padding-top: 150px;
