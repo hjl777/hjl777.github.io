@@ -97,11 +97,13 @@ export interface NewsItem {
 // PROFILE
 // -----------------------------------------------------------------------------
 
-// Google Scholar profile totals (read from the live profile, 2026-07-22).
-// Single source for every stat surface: hero credential line and publications
-// header. The OG description in index.html repeats these — keep it in sync.
+// Single source for every stat surface: status bar, hero credential line, and
+// publications header. `publications` is the CV count of peer-reviewed journal
+// articles (Dec 2026) and matches the list below; citations and h-index are
+// Google Scholar totals read on 2026-07-22. The meta descriptions in index.html
+// repeat the article count — keep them in sync.
 export const scholarTotals = {
-  publications: 26,
+  publications: 24,
   citations: 572,
   hIndex: 13,
 } as const;
@@ -124,21 +126,20 @@ export const profile = {
   // Two-sentence hero bio — concrete, evidence-first. The stats line carries
   // the numbers, so this stays prose-light.
   shortBio:
-    'From `coronary-angiography` measurement to reliable `medical language models`, I build systems where a mis-measured vessel or a hallucinated fact would change a treatment decision — so both the number and the reasoning behind it have to hold up. My background is in *mathematics* (Korea University), and I work at the point where a model\'s output has to be trusted by a clinician, not just score well.',
+    'From `coronary-angiography` measurement to reliable `language models`, I build systems where a mis-measured vessel or a hallucinated fact would change a treatment decision — so both the number and the reasoning behind it have to hold up. My background is in *mathematics* (Korea University), and I work at the point where a model\'s output has to be trusted by a clinician, not just score well.',
   // One-line proof bar rendered under the hero stats — proper nouns over adjectives.
   credibility: [
     'The Lancet Regional Health',
     'JAMA Network Open',
     'JMIR',
     'Scientific Reports',
-    'MIT',
     'University of Toronto',
     'Asan Medical Center',
   ],
   longBio: [
-    'My research focuses on two problems where wrong answers have clinical consequences: automated coronary vessel analysis, where a mis-measured diameter can alter a treatment decision, and LLM reliability in medical Q&A, where a hallucinated fact can mislead a clinician. Both problems share a common question: how do you make a learned system behave as if it understands the rules, not just the patterns?',
-    'I have authored 26 publications (6 co-first, 1 corresponding, 572 citations, h-index 13) in venues including The Lancet Regional Health, JMIR, and Scientific Reports — published within two years of graduate research at Kyung Hee University\'s Center for Digital Health and Asan Medical Center.',
-    'In 2024, selected as a fully-funded MSIT/IITP government fellow, I conducted applied AI research at the University of Toronto and MIT — implementing `PEFT` and soft prompting with 0.78–0.94% of full fine-tuning’s trainable parameters (200k vs. 20–25M), then extending the system with a physics ontology-based `KG-RAG` pipeline grounded in Chain-of-Knowledge. The parameter-efficient model improved on lightweight baselines but remained below full fine-tuning.',
+    'My research focuses on two problems where wrong answers have consequences: automated coronary vessel analysis, where a mis-measured diameter can alter a treatment decision, and LLM reliability in scientific Q&A, where a hallucinated fact can mislead the person relying on it. Both problems share a common question: how do you make a learned system behave as if it understands the rules, not just the patterns?',
+    'I have published 24 peer-reviewed journal articles (6 as first or co-first author, 1 as co-corresponding author; 572 citations, h-index 13) in venues including The Lancet Regional Health, JMIR, and Scientific Reports.',
+    'As a fully funded MSIT/IITP government fellow, I conducted applied AI research at the University of Toronto, in collaboration with the MIT ChatTutor team — implementing `PEFT` and soft prompting with 0.78–0.94% of full fine-tuning’s trainable parameters (200k vs. 20–25M), then extending the system with a physics ontology-based `KG-RAG` pipeline grounded in Chain-of-Knowledge. The parameter-efficient model improved on lightweight baselines but remained below full fine-tuning.',
     'Across both problems my method is the same: rather than reaching for the newest technique, I first ask whether it actually fits the problem, then verify it with experiments. My mathematics background is the engine of this — it lets me reason about *why* a model\'s output should be trusted, not just whether it scores well. I am seeking a research environment where I can pursue these questions at depth.',
   ],
   // Research-approach statement (Pranav-style "how I work" block).
@@ -158,15 +159,15 @@ export const profile = {
   ],
   education: [
     {
-      degree: 'M.S. — Computational Health & Biomedical Data Science',
-      org: 'Kyung Hee University (School of Pharmacy)',
-      period: '2023 – 2025',
-      detail: 'Thesis: ML-based suicidal ideation prediction validated across 3 independent worldwide cohorts · GPA 4.25/4.5',
+      degree: 'M.S., Department of Regulatory Science',
+      org: 'Kyung Hee University · GPA 4.25/4.3',
+      period: 'Mar 2023 – Feb 2025',
+      detail: 'Thesis: ML-based suicidal ideation prediction validated across 3 independent worldwide cohorts',
     },
     {
       degree: 'Applied AI Program',
       org: 'University of Toronto',
-      period: 'Jan – Jul 2024',
+      period: 'Dec 2023 – Jul 2024',
       detail: 'Hosted by Dept. of Mechanical & Industrial Engineering',
     },
     {
@@ -219,7 +220,7 @@ export const siteCopy = {
       baseLabel: 'BASE',
       scholarLabel: 'SCHOLAR',
       contactLabel: 'CONTACT',
-      scholarLine: `${scholarTotals.publications}+ publications · ${scholarTotals.citations}+ citations · h-index ${scholarTotals.hIndex}`,
+      scholarLine: `${scholarTotals.publications} peer-reviewed journal articles · ${scholarTotals.citations}+ citations · h-index ${scholarTotals.hIndex}`,
     },
   },
   projects: {
@@ -228,6 +229,10 @@ export const siteCopy = {
       'Selected systems across medical imaging, reliable language models, and clinically grounded machine learning.',
     allCta: 'All projects',
     caseStudyLabel: 'case study',
+  },
+  publications: {
+    intro: `${scholarTotals.publications} peer-reviewed journal articles: 7 clinical prediction modeling studies and 17 epidemiological studies. The full record is on Google Scholar.`,
+    scholarCta: 'View full record on Google Scholar',
   },
   experience: {
     title: 'About the work\n(&) the journey',
@@ -245,7 +250,7 @@ export const siteCopy = {
 
 // -----------------------------------------------------------------------------
 // PUBLICATIONS
-// 21+ peer-reviewed papers. Selected = featured on default view.
+// 24 peer-reviewed journal articles. Selected = featured on default view.
 // Bold the author with ** … **.
 // -----------------------------------------------------------------------------
 export const publications: Publication[] = [
@@ -296,7 +301,7 @@ export const publications: Publication[] = [
     badge: 'Co-first author',
     citations: 29,
     abstract:
-      'A gradient-boosted CVD risk model for diabetic patients, derived and externally validated across two independent Korean cohorts with clinician-interpretable XAI outputs.',
+      'A random-forest CVD risk model for diabetic patients, derived and externally validated across two independent Korean cohorts with clinician-interpretable XAI outputs.',
     links: { publisher: 'https://www.nature.com/articles/s41598-024-63798-y' },
   },
   {
@@ -309,7 +314,7 @@ export const publications: Publication[] = [
     year: 2024,
     month: 'Apr',
     kind: 'Journal',
-    badge: 'Corresponding author',
+    badge: 'Co-corresponding author',
     citations: 16,
     abstract:
       'Nationwide serial analysis of adolescent smoking prevalence (KYRBS, 2005–2022), quantifying the impact of the 2015 tobacco tax hike and the COVID-19 pandemic on age- and sex-specific trajectories.',
@@ -460,11 +465,11 @@ export const publications: Publication[] = [
     title:
       'National Trends in Allergic Rhinitis and Chronic Rhinosinusitis and COVID-19 Pandemic-Related Factors in South Korea, from 1998 to 2021',
     authors:
-      '**H Lee***, J Park*, M Lee, HJ Kim, M Kim, R Kwon, SW Lee, A Koyanagi, et al.',
+      '**H Lee**, J Park, M Lee, HJ Kim, M Kim, R Kwon, SW Lee, A Koyanagi, et al.',
     venue: 'International Archives of Allergy and Immunology',
     year: 2024,
     kind: 'Journal',
-    badge: 'Co-first author',
+    badge: 'First author',
     citations: 14,
   },
   {
@@ -565,16 +570,16 @@ export const projects: Project[] = [
     id: 'proj-stent-marker',
     mediaKind: 'clinical',
     mediaLabel: 'QCA REVIEW',
-    title: 'End-to-End Quantitative Coronary Angiography Pipeline',
-    subtitle: 'Deep-learning segmentation · Mask refinement · Diameter profiling',
+    title: 'Quantitative Coronary Angiography Pipeline',
+    subtitle: 'Contour refinement · Centerlines & bifurcations · Diameter measurement',
     period: '2025 – 2026',
-    status: 'Deployed',
+    status: 'Completed',
     featured: true,
     description:
-      "End-to-end QCA pipeline built from scratch at Asan Medical Center — one of Asia's largest cardiac intervention centers. Performs sub-pixel vessel boundary segmentation across all three coronary trees (RCA / LAD / LCX), extracts centerlines and bifurcation points automatically, and generates per-branch diameter profiles with OCR-calibrated pixel-to-mm conversion. Pipeline outputs were checked for physiological consistency against Murray's Law — the governing equation for vascular branching — yielding R² > 0.8 across 1,190+ vessel samples. This check was only possible because of a B.S. Mathematics background applied directly to clinical engineering.",
+      "Built a geometric analysis pipeline for quantitative coronary angiography at Asan Medical Center. Starting from vessel segmentation masks, it refines contours to sub-pixel precision, extracts centerlines, locates bifurcations, and measures main-vessel and side-branch diameters in millimeters, with the pixel scale read by OCR from each case's report. It ran on 5,728 angiographic frames and more than 7,000 bifurcations. Measurements agreed with Murray's law (R² > 0.8) on more than 1,190 bifurcations screened to exclude visible disease and measurement errors. Contours for 92 cases were overlaid on commercial QCA software output and reviewed with clinical staff. A quantitative comparison with manual QCA remains to be done.",
     metrics: [
       { label: 'Physiological check', value: "Murray's Law R² > 0.8" },
-      { label: 'Sample size', value: 'n > 1,190 vessels' },
+      { label: 'Sample size', value: 'more than 1,190 bifurcations' },
       { label: 'Coverage',   value: 'RCA · LAD · LCX' },
     ],
     stack: ['Python', 'PyTorch', 'OpenCV', 'scikit-image', 'pytesseract'],
@@ -585,23 +590,23 @@ export const projects: Project[] = [
       },
       {
         heading: 'My contribution',
-        body: 'I built the pipeline end to end at Asan Medical Center: the segmentation model, the morphological mask-refinement step, automatic centerline and bifurcation extraction, the OCR-calibrated pixel-to-mm conversion, and the clinician-facing QA interface that lets a reviewer accept or correct the output.',
+        body: 'I built the measurement pipeline that starts from vessel segmentation masks: sub-pixel contour refinement, centerline extraction, bifurcation localization, and main-vessel and side-branch diameters in millimeters, with the pixel scale read by OCR. For the segmentation step I reproduced the group’s deep-learning baseline in PyTorch rather than designing a new model.',
       },
       {
         heading: 'Data & constraints',
-        body: 'Routine, de-identified 2D angiographic sequences spanning all three coronary trees (RCA / LAD / LCX). The pipeline had to run on standard-of-care acquisitions — varied projection angles, contrast, and image quality — not a curated research set.',
+        body: 'Routine, de-identified 2D angiographic sequences spanning the three major coronary arteries (RCA / LAD / LCX): 5,728 frames and more than 7,000 bifurcations. The pipeline had to run on standard-of-care acquisitions — varied projection angles, contrast, and image quality — not a curated research set.',
       },
       {
         heading: 'Method',
-        body: 'Sub-pixel vessel-boundary segmentation → morphological mask refinement → automatic centerline and bifurcation detection → per-branch diameter profiling, with pixel-to-mm scale read from the catheter by an OCR step.',
+        body: 'Vessel segmentation mask → sub-pixel contour refinement → spline-fitted centerline extraction → bifurcation localization by iterative circle fitting → main-vessel and side-branch diameters, with the pixel-to-mm scale read by OCR from each case’s report.',
       },
       {
         heading: 'Evaluation & reference standard',
-        body: 'Outputs were checked for physiological consistency against Murray’s Law — the governing equation of vascular branching — across 1,190+ vessel samples (R² > 0.8). This is an independent plausibility check, not a reference-standard accuracy comparison. Validation against manual QCA / clinician annotation is the planned next step.',
+        body: 'Outputs were checked for physiological consistency against Murray’s Law — the governing equation of vascular branching — on more than 1,190 bifurcations screened to exclude visible disease and measurement errors (R² > 0.8). This is an independent plausibility check, not a reference-standard accuracy comparison. Contours for 92 cases were also overlaid on commercial QCA software output and reviewed with clinical staff; a quantitative comparison with manual QCA remains to be done.',
       },
       {
         heading: 'Result',
-        body: 'Consistent per-branch diameter profiles across all three coronary trees, surfaced on a single QA screen for review, with Murray’s-Law R² > 0.8 on 1,190+ samples as a physiological consistency signal.',
+        body: 'An overlay, diameter graphs, and measurement tables for each frame, with Murray’s-Law R² > 0.8 on more than 1,190 bifurcations as a physiological consistency signal. The output is used inside the hospital for review by radiologic technologists; it is not a deployed clinical product.',
       },
       {
         heading: 'Limitations & next step',
@@ -612,18 +617,18 @@ export const projects: Project[] = [
       {
         src: '/projects/qca-angiogram.webp',
         label: 'Pipeline output',
-        summary: 'Segmentation, centerline, bifurcations, and diameter profile on one review screen.',
-        alt: 'QCA pipeline output on a 2D coronary angiogram with segmentation overlay and diameter profile',
+        summary: 'Vessel contour, centerline, bifurcations, and diameter profile in one output.',
+        alt: 'QCA pipeline output on a 2D coronary angiogram with vessel-contour overlay and diameter profile',
         caption:
-          'Full pipeline output on a routine 2D angiogram: automated vessel-boundary segmentation (cyan), centerline extraction (yellow), bifurcation detection with proximal/distal reference points (P1–P3, B1), and the resulting per-branch diameter profile with 1 / 2 / 3 mm reference measurements — everything a reviewer needs on one screen.',
+          'Full pipeline output on a routine 2D angiogram: refined vessel contour (cyan), centerline (yellow), bifurcation detection with proximal/distal reference points (P1–P3, B1), and the resulting per-branch diameter profile with 1 / 2 / 3 mm reference measurements.',
       },
       {
         src: '/projects/qca-murrays-law.webp',
         label: 'Physiological check',
-        summary: "Murray's Law across 1,190+ samples (R² > 0.8); not a reference-standard comparison.",
+        summary: "Murray's Law on more than 1,190 bifurcations (R² > 0.8); not a reference-standard comparison.",
         alt: "Murray's Law consistency-check scatter plot of the QCA pipeline",
         caption:
-          "Murray's Law consistency check of the QCA pipeline — predicted vs. measured branch diameters across 1,190+ vessel samples (R² > 0.8). The governing equation of vascular branching, used as an independent physiological plausibility check on the segmentation (not a reference-standard comparison).",
+          "Murray's Law consistency check of the QCA pipeline — predicted vs. measured branch diameters on more than 1,190 bifurcations (R² > 0.8). The governing equation of vascular branching, used as an independent physiological plausibility check on the measurements (not a reference-standard comparison).",
       },
     ],
   },
@@ -637,7 +642,7 @@ export const projects: Project[] = [
     status: 'Completed',
     featured: true,
     mediaFit: 'contain',
-    collaboration: 'MIT (6.2410 ChatTutor) & University of Toronto — MSIT/IITP Government Fellowship',
+    collaboration: 'University of Toronto, in collaboration with the MIT ChatTutor team — MSIT/IITP Government Fellowship',
     description:
       'Reduced factual hallucination in LLMs deployed for university-level physics Q&A (MIT ChatTutor, 6.2410). Core constraint: the solution had to be efficient enough for the service to self-host. Implemented PEFT + soft prompting using only 0.78–0.94% of full fine-tuning’s trainable parameters (200k vs. 20–25M); the approach improved on lightweight baselines but remained below full fine-tuning. Extended with a physics ontology mapped to a Chain-of-Knowledge KG-RAG baseline — embedding symbolic domain constraints directly into generation. Evaluated on ScienceQA and SciQ.',
     metrics: [
@@ -689,9 +694,9 @@ export const projects: Project[] = [
     period: '2025 – Present',
     status: 'Ongoing',
     featured: true,
-    collaboration: 'DEFINES LAB — Independent Research (continuation of the UofT/MIT work)',
+    collaboration: 'DEFINES LAB — Independent Research (continuation of the Toronto work)',
     description:
-      'An ongoing independent extension of the Toronto/MIT hallucination research into the multimodal mathematics domain. A LangGraph-based multi-agent workflow pairs domain-specialized problem generation with knowledge-graph-based structured retrieval to constrain a VLM toward verifiable reasoning, with a self-built PyTorch OCR pipeline feeding the system. The research powers DEFINES, a live AI problem-bank platform for Korean mathematics teachers — scanned test papers are OCR-digitized into clean LaTeX, then AI agents generate variations and step-by-step solutions.',
+      'An ongoing independent extension of the Toronto hallucination research into the multimodal mathematics domain. A LangGraph-based multi-agent workflow pairs domain-specialized problem generation with knowledge-graph-based structured retrieval to constrain a VLM toward verifiable reasoning, with a self-built PyTorch OCR pipeline feeding the system. The research powers DEFINES, a live AI problem-bank platform for Korean mathematics teachers — scanned test papers are OCR-digitized into clean LaTeX, then AI agents generate variations and step-by-step solutions.',
     links: [{ label: 'Live — defines-lab.com (Korean)', href: 'https://defines-lab.com/' }],
     metrics: [
       { label: 'Orchestration', value: 'Multi-agent' },
@@ -714,7 +719,7 @@ export const projects: Project[] = [
       },
       {
         heading: 'Result & status',
-        body: 'The research powers DEFINES, a live problem-bank platform for Korean mathematics teachers: scanned papers are OCR-digitized to LaTeX, then agents generate variations and step-by-step solutions. Ongoing independent research — an extension of the Toronto/MIT hallucination work.',
+        body: 'The research powers DEFINES, a live problem-bank platform for Korean mathematics teachers: scanned papers are OCR-digitized to LaTeX, then agents generate variations and step-by-step solutions. Ongoing independent research — an extension of the Toronto hallucination work.',
       },
     ],
     gallery: [
@@ -790,11 +795,11 @@ export const qcaEvidenceStack: EvidenceLayer[] = [
   {
     id: 'segment',
     label: 'SEGMENT',
-    title: 'Segmentation',
+    title: 'Vessel contour',
     meta: 'RCA · LAD · LCX',
     caption:
-      'Sub-pixel vessel-boundary segmentation (cyan) with the extracted centerline (yellow) and automatically detected bifurcation points, on a routine 2D angiogram.',
-    alt: 'Coronary angiogram with automated vessel-boundary segmentation, centerline, and labelled bifurcation points',
+      'Vessel contour refined to sub-pixel precision (cyan) with the extracted centerline (yellow) and located bifurcation points, on a routine 2D angiogram.',
+    alt: 'Coronary angiogram with refined vessel contour, centerline, and labelled bifurcation points',
     src: '/projects/qca-angiogram.webp',
   },
   {
@@ -803,7 +808,7 @@ export const qcaEvidenceStack: EvidenceLayer[] = [
     title: 'Diameter profile',
     meta: 'mm along vessel path',
     caption:
-      'Per-branch diameter profile along the main vessel path, with the pixel-to-mm scale read from the catheter by OCR and 1 / 2 / 3 mm reference measurements.',
+      'Per-branch diameter profile along the main vessel path, with the pixel-to-mm scale read by OCR from each case’s report and 1 / 2 / 3 mm reference measurements.',
     alt: 'Per-branch diameter profile plotted in millimetres against distance along the main vessel path',
     src: '/projects/qca-angiogram.webp',
   },
@@ -813,7 +818,7 @@ export const qcaEvidenceStack: EvidenceLayer[] = [
     title: "Murray's Law",
     meta: 'R² > 0.8 · n > 1,190',
     caption:
-      "Murray's Law consistency check — predicted vs. measured branch diameters, R² > 0.8 across 1,190+ vessel samples. An independent physiological plausibility check, not a reference-standard comparison against manual QCA.",
+      "Murray's Law consistency check — predicted vs. measured branch diameters, R² > 0.8 on more than 1,190 bifurcations. An independent physiological plausibility check, not a reference-standard comparison against manual QCA.",
     alt: "Murray's Law scatter plot of predicted against measured branch diameters with the regression and identity lines",
     src: '/projects/qca-murrays-law.webp',
   },
@@ -830,59 +835,56 @@ export const qcaEvidenceStackLabels = {
 // -----------------------------------------------------------------------------
 export const experience: ExperienceItem[] = [
   {
-    role: 'Researcher',
+    role: 'Research Assistant',
     org: 'Asan Medical Center — Biomedical Engineering Research Center',
     location: 'Seoul, KR',
     period: '2025.03.01 – 2026.02.28',
     bullets: [
-      'Improved QCA measurement consistency and reviewer efficiency — built and deployed analysis pipelines with clinician-facing QA interfaces.',
-      'Enabled 3D vascular geometry for TAVI planning from routine 2D angiographic sequences via 2D→3D reconstruction prototyping.',
-      'Developed semi-automated catheter / wire tracking systems on routine 2D angiographic sequences with MEDSAM 2-assisted segmentation.',
-      'Integrated structured clinical variables with imaging model outputs for clinician-facing decision support.',
+      'Built a geometric analysis pipeline for quantitative coronary angiography: from vessel segmentation masks to refined contours, centerlines, bifurcations, and vessel diameters in millimeters.',
+      'Ran it on 5,728 angiographic frames and more than 7,000 bifurcations, and checked the measurements against Murray’s law (R² > 0.8 on more than 1,190 screened bifurcations).',
+      'Reproduced the group’s deep-learning baseline for vessel segmentation and vessel classification in PyTorch.',
+      'Contributed to semi-automated catheter and guidewire tracking on 2D angiographic sequences with MedSAM 2-assisted segmentation.',
     ],
   },
   {
     role: 'Independent Researcher',
     org: 'DEFINES LAB — Independent Research',
     location: 'Seoul, KR',
-    period: '2025.03 – Present',
+    period: '2025.02 – Present',
     bullets: [
-      'Extending the Toronto/MIT hallucination work to multimodal math reasoning — LangGraph multi-agent workflow with KG-based structured retrieval to suppress VLM hallucination.',
-      'Implemented a self-built PyTorch OCR pipeline for document-to-structured-input conversion.',
-      'Engineer a Human-in-the-Loop pipeline for curriculum-aligned mathematics problem generation and reading/grammar item QC (choice-set consistency, distractor validity, automated rationale).',
+      'Extending the Toronto hallucination work to multimodal math reasoning — a LangGraph multi-agent pipeline that extracts formulas from scanned exams and checks them against a curriculum knowledge graph.',
+      'Built the PyTorch OCR pipeline that converts scanned test papers into LaTeX and structured inputs.',
+      'The pipeline runs behind DEFINES Math, a problem-bank service for mathematics instructors in Korea.',
     ],
   },
   {
-    role: 'Joint AI Researcher (Fully-funded MSIT/IITP Scholar)',
-    org: 'University of Toronto & MIT',
-    location: 'Toronto, CA · Cambridge, MA',
-    period: '2023.12 – 2024.06',
+    role: 'Visiting Student, Department of Mechanical & Industrial Engineering',
+    org: 'University of Toronto',
+    location: 'Toronto, Canada',
+    period: '2023.12 – 2024.07',
     bullets: [
+      'Studied hallucination in university-level physics Q&A, in collaboration with the MIT ChatTutor team. Fully funded by an MSIT/IITP fellowship.',
       'Improved over lightweight baselines with <1% of full fine-tuning’s trainable parameters (~200k vs. 20–25M) via PEFT and soft prompting; full fine-tuning remained substantially stronger.',
-      'Boosted factual accuracy on complex scientific Q&A by embedding physics-ontology constraints through KG-RAG.',
-      'Mitigated LLM hallucination in cross-functional research teams across scientific Q&A datasets.',
+      'Built a physics ontology for knowledge-graph-based retrieval, used to supply facts for generated answers.',
     ],
   },
   {
-    role: 'M.S. Researcher',
+    role: 'Graduate Researcher (M.S.)',
     org: 'Kyung Hee University — Center for Digital Health',
     location: 'Seoul, KR',
     period: '2023.01 – 2025.02',
     bullets: [
-      'Authored / co-authored more than 20 peer-reviewed papers within two years; built reproducible code-first reporting environments (Python / R).',
-      'Externally validated ML risk-prediction models across two independent Korean cohorts — neurodegenerative, cardiovascular, and diabetic-retinopathy outcomes in T2D.',
-      'Standardized end-to-end clinical ML pipelines with SHAP-based XAI outputs for clinician interpretability.',
-      'Led nationwide time-series analyses of adolescent health behaviors (2005–2022), quantifying epidemiological trends and policy impacts.',
+      'Developed ML models predicting cardiovascular disease, neurodegenerative disease, and diabetic retinopathy in patients with type 2 diabetes, each validated on institutions or cohorts not used for development.',
+      'Used SHAP-based feature attribution to report which variables each model relied on.',
+      'Preprocessed and analyzed nationally representative survey data (KNHANES, KYRBS) for nationwide serial studies of health trends.',
     ],
   },
   {
-    role: 'NLP Researcher Intern',
+    role: 'NLP Data Engineering Intern',
     org: 'MEDIAZEN',
     location: 'Seoul, KR',
-    period: '2021.06 – 2022.01',
-    bullets: [
-      'Engineered text-dataset preprocessing pipelines and structured input generation in Python for a commercial Korean chatbot system.',
-    ],
+    period: '2021.06 – 2021.12',
+    bullets: ['Built and cleaned text and speech datasets in Python for a Korean chatbot system.'],
   },
 ];
 
@@ -892,8 +894,8 @@ export const experience: ExperienceItem[] = [
 export const honors: { title: string; org: string; year: string }[] = [
   {
     title: 'Ministry of Science and ICT (IITP) Fellowship',
-    org: 'Government of South Korea — UofT/MIT joint program',
-    year: 'Dec 2023 – Jun 2024',
+    org: 'Fully funded Applied AI program at the University of Toronto',
+    year: 'Dec 2023 – Jul 2024',
   },
   {
     title: 'Best Paper Award',
@@ -907,7 +909,7 @@ export const honors: { title: string; org: string; year: string }[] = [
   },
   {
     title: 'Kyung Hee University Academic Scholarships',
-    org: 'Spring 2023, Fall 2023, Spring 2024',
+    org: 'International conference (Spring 2023) · Paper publication (Fall 2023, Spring 2024, Fall 2024)',
     year: '2023 – 2024',
   },
 ];
@@ -929,7 +931,7 @@ export const contacts: ContactLink[] = [
 export const news: NewsItem[] = [
   {
     date: '2026-01',
-    text: 'Completed an end-to-end deep-learning QCA pipeline for 2D coronary angiograms — segmentation over RCA/LAD/LCX with bifurcation detection and diameter profiling.',
+    text: 'Completed a geometric QCA pipeline for 2D coronary angiograms — contour refinement, bifurcation localization, and diameter measurement over RCA/LAD/LCX.',
   },
   {
     date: '2025-02',
@@ -947,12 +949,12 @@ export const news: NewsItem[] = [
     href: 'https://www.jmir.org/',
   },
   {
-    date: '2024-06',
-    text: 'Concluded MSIT (IITP) fellowship at the University of Toronto / MIT — worked on mitigating LLM hallucination in scientific Q&A via PEFT, soft prompting, and KG-based RAG.',
+    date: '2024-07',
+    text: 'Concluded MSIT (IITP) fellowship at the University of Toronto, in collaboration with the MIT ChatTutor team — worked on mitigating LLM hallucination in scientific Q&A via PEFT, soft prompting, and KG-based RAG.',
   },
   {
     date: '2024-04',
-    text: 'Corresponding-author paper in Scientific Reports on national adolescent smoking prevalence in South Korea (2005–2022), covering the tobacco-tax hike and COVID-19 impact.',
+    text: 'Co-corresponding-author paper in Scientific Reports on national adolescent smoking prevalence in South Korea (2005–2022), covering the tobacco-tax hike and COVID-19 impact.',
     href: 'https://www.nature.com/srep/',
   },
 ];

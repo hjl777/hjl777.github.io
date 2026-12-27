@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { FileText, Code2, ExternalLink, BookOpen, ChevronDown, ChevronUp } from 'lucide-react';
 import type { CSSProperties } from 'react';
-import { publications, contacts, scholarTotals, sectionLabels, type Publication } from '../data';
+import { publications, contacts, sectionLabels, siteCopy, type Publication } from '../data';
 import { useReveal } from '../hooks/useReveal';
 import ProgressRail from './ProgressRail';
 
@@ -113,9 +113,7 @@ export default function Publications() {
             <div className="section-kicker">{sectionLabels.publications}</div>
             <h2 className="section-title">Selected papers</h2>
             <p className="mt-3 max-w-xl text-ink-600 dark:text-ink-400">
-              A curated view of {publications.length} of {scholarTotals.publications}{' '}
-              publications across medical AI, clinical prediction, and
-              trustworthy language models — the full record is on Google Scholar.
+              {siteCopy.publications.intro}
             </p>
           </div>
 
@@ -235,7 +233,7 @@ export default function Publications() {
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-500 transition-colors duration-200 hover:text-indigo-600 dark:text-ink-400 dark:hover:text-indigo-400"
             >
-              View all {scholarTotals.publications} on Google Scholar
+              {siteCopy.publications.scholarCta}
               <ExternalLink size={14} />
             </a>
           )}
