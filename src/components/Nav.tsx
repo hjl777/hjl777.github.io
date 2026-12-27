@@ -85,7 +85,7 @@ export default function Nav() {
             HL
           </span>
           <span className="hidden sm:inline">
-            {profile.nameKr} · {profile.name}
+            {profile.name}
           </span>
         </Link>
 

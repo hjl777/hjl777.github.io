@@ -6,13 +6,8 @@ import {
   useLocation,
   useNavigate,
 } from 'react-router-dom';
+import Home from './components/Home';
 import Nav from './components/Nav';
-import Hero from './components/Hero';
-import News from './components/News';
-import Publications from './components/Publications';
-import Projects from './components/Projects';
-import Experience from './components/Experience';
-import About from './components/About';
 import ProjectPage from './components/ProjectPage';
 import ProjectsPage from './components/ProjectsPage';
 import Footer from './components/Footer';
@@ -64,49 +59,23 @@ function LegacyHashRedirect() {
   return null;
 }
 
-function Home() {
-  // Once the stack's top edge crosses the viewport top, the pinned hero is
-  // fully covered but still fills the viewport geometrically — mark it inert
-  // so keyboard focus and find-in-page can't land on invisible content.
-  const sentinelRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const hero = document.getElementById('home');
-    const sentinel = sentinelRef.current;
-    if (!hero || !sentinel) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      const covered = !entry.isIntersecting && entry.boundingClientRect.top < 0;
-      hero.toggleAttribute('inert', covered);
-    });
-    observer.observe(sentinel);
-    return () => {
-      observer.disconnect();
-      hero.removeAttribute('inert');
-    };
-  }, []);
-
-  return (
-    <main className="overflow-x-clip">
-      <Hero />
-      <div className="home-stack">
-        <div ref={sentinelRef} aria-hidden="true" />
-        <Experience />
-        <Projects />
-        <About />
-        <Publications />
-        <News />
-      </div>
-    </main>
-  );
-}
-
 function AppLayout() {
+  // The home page carries its own index and contact section.
+  const isHome = useLocation().pathname === '/';
+
   return (
-    <div className="min-h-screen bg-paper text-ink-800 selection:bg-clinic-100 selection:text-clinic-900 dark:bg-[#0e100f] dark:text-[#d9ded6] dark:selection:bg-clinic-500/30 dark:selection:text-clinic-100">
+    <div
+      className={
+        isHome
+          ? undefined
+          : 'min-h-screen bg-paper text-ink-800 selection:bg-clinic-100 selection:text-clinic-900 dark:bg-[#0e100f] dark:text-[#d9ded6] dark:selection:bg-clinic-500/30 dark:selection:text-clinic-100'
+      }
+    >
       <LegacyHashRedirect />
       <ScrollManager />
-      <Nav />
+      {!isHome && <Nav />}
       <Outlet />
-      <Footer />
+      {!isHome && <Footer />}
     </div>
   );
 }

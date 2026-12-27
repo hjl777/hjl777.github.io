@@ -1,104 +1,82 @@
-import type { CSSProperties } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { projects, sectionLabels, siteCopy } from '../data';
+import { projects, siteCopy, type Project } from '../data';
+import { range } from '../lib/format';
 import { markProjectEnter, markSharedEnter } from '../lib/motion';
-import { useReveal } from '../hooks/useReveal';
-import BrowserFrame from './BrowserFrame';
+import AsciiDrawing from './AsciiDrawing';
 
-function SelectedWork({ p, index }: { p: (typeof projects)[number]; index: number }) {
-  const { ref, visible } = useReveal<HTMLElement>({ threshold: 0.08 });
+function Entry({ p }: { p: Project }) {
+  const [form, setForm] = useState(p.drawing);
+  const to = `/projects/${p.id}`;
 
   return (
-    <article ref={ref} data-in={visible ? 'true' : 'false'} className="nesh-work-row">
-      <span className="io-rule nesh-work-rule" aria-hidden="true" />
-      <div className="io-fade nesh-work-index" style={{ '--d': '45ms' } as CSSProperties}>
-        <span>{String(index + 1).padStart(2, '0')}</span>
-        <span>{p.period}</span>
-      </div>
-
-      <Link
-        to={`/projects/${p.id}`}
-        viewTransition
-        onClick={markProjectEnter}
-        className={p.gallery?.length ? 'nesh-work-link' : 'nesh-work-link nesh-work-link-text'}
-        aria-label={`${p.title} — ${siteCopy.projects.caseStudyLabel}`}
-      >
-        <div className="io-rise nesh-work-copy" style={{ '--d': '90ms' } as CSSProperties}>
-          <div className="flex flex-wrap items-center gap-3">
-            {p.status && <span className="nesh-work-status">{p.status}</span>}
-            {p.mediaLabel && (
-              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/45">
-                {'// '}{p.mediaLabel}
-              </span>
-            )}
-          </div>
-          <h3
-            style={{ viewTransitionName: `project-title-${p.id}` } as CSSProperties}
-          >
-            {p.title}
-          </h3>
-          <p>{p.description}</p>
-          <div className="nesh-work-stack">
-            {p.stack.slice(0, 4).map((item) => <span key={item}>{item}</span>)}
-          </div>
-        </div>
-
-        {p.gallery?.length ? (
-          <div className="io-clip nesh-work-media" style={{ '--d': '130ms' } as CSSProperties}>
-            <BrowserFrame p={p} active={visible} />
-            <span className="nesh-work-arrow"><ArrowUpRight size={20} /></span>
-          </div>
-        ) : null}
-      </Link>
-
-      {p.metrics && (
-        <dl className="io-rise nesh-work-metrics" style={{ '--d': '180ms' } as CSSProperties}>
-          {p.metrics.slice(0, 2).map((metric) => (
-            <div key={metric.label}>
-              <dd>{metric.value}</dd>
-              <dt>{metric.label}</dt>
-            </div>
+    <article id={p.id} className="entry">
+      <AsciiDrawing form={form} keywords={p.keywords} />
+      {p.outcomes && (
+        <div className="outcomes" role="group" aria-label={siteCopy.projects.outcomesLabel}>
+          {p.outcomes.map((o) => (
+            <button
+              key={o.drawing}
+              type="button"
+              aria-pressed={form === o.drawing}
+              onClick={() => setForm(o.drawing)}
+            >
+              {o.label}
+            </button>
           ))}
-        </dl>
+        </div>
+      )}
+      <div className="entry-text">
+        <h2 style={{ viewTransitionName: `project-title-${p.id}` } as CSSProperties}>
+          <Link to={to} viewTransition onClick={markProjectEnter}>
+            {p.shortTitle ?? p.title}
+          </Link>
+        </h2>
+        <p>{p.summary ?? p.description}</p>
+        <p className="entry-meta">
+          {p.period && <span className="quiet">{range(p.period)}</span>}
+          <Link
+            to={to}
+            viewTransition
+            onClick={markProjectEnter}
+            className="line"
+            aria-label={`${siteCopy.projects.caseStudyLabel}: ${p.shortTitle ?? p.title}`}
+          >
+            {siteCopy.projects.caseStudyLabel}
+          </Link>
+        </p>
+      </div>
+      {p.figure && (
+        <figure>
+          <div className={`plate plate-${p.figure.kind}`}>
+            <img
+              src={p.figure.src}
+              width={p.figure.width}
+              height={p.figure.height}
+              style={{ aspectRatio: `${p.figure.width} / ${p.figure.height}` }}
+              alt={p.figure.alt}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption className="quiet">{p.figure.caption}</figcaption>
+        </figure>
       )}
     </article>
   );
 }
 
 export default function Projects() {
-  const featured = projects.filter((project) => project.featured);
-  const band = useReveal<HTMLElement>({ threshold: 0, rootMargin: '0px 0px -10% 0px' });
-
   return (
-    <section
-      ref={band.ref}
-      id="projects"
-      className="nesh-projects band-turn"
-      data-band-in={band.visible ? 'true' : 'false'}
-    >
-      <div className="container-prose">
-        <div className="nesh-projects-head">
-          <div>
-            <p className="nesh-light-kicker">{sectionLabels.projects}</p>
-            <h2 className="whitespace-pre-line">{siteCopy.projects.title}</h2>
-          </div>
-          <div className="nesh-projects-intro">
-            <p>
-              {siteCopy.projects.intro}
-            </p>
-            <Link to="/projects" viewTransition onClick={markSharedEnter}>
-              {siteCopy.projects.allCta} <ArrowRight size={15} />
-            </Link>
-          </div>
-        </div>
-
-        <div className="nesh-work-list">
-          {featured.map((project, index) => (
-            <SelectedWork key={project.id} p={project} index={index} />
-          ))}
-        </div>
-      </div>
-    </section>
+    <div id="projects">
+      {projects.map((p) => (
+        <Entry key={p.id} p={p} />
+      ))}
+      <p className="after">
+        <Link to="/projects" viewTransition onClick={markSharedEnter} className="line">
+          {siteCopy.projects.allCta}
+        </Link>
+      </p>
+    </div>
   );
 }

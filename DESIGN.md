@@ -1,8 +1,36 @@
-# Design System — Contrast Medium (hjl777.github.io)
+# Design System (hjl777.github.io)
 
 > 한 가지 규칙: **회색조가 기본, 색은 인용이다.** 색이 나타나면 그것은 장식이 아니라
 > 검증 가능한 증거(DOI·PDF·figure·repo)로 가는 링크라는 뜻이다.
 > 이 규칙은 이 저장소의 claim-precision 정책을 픽셀로 집행하는 장치다.
+
+## Direction v3 — Atlas (2026-12-27, 사용자 승인, 현행)
+
+> **이 절이 아래의 모든 내용보다 우선한다.** 아래 Contrast Medium과 Clinical Console은 아직 옮기지 않은
+> `/projects`, `/projects/:id` 화면에만 남아 있고, 그 화면들도 단계별로 Atlas로 옮긴다.
+
+**한 문장:** 의학 도감을 글자로 그린다. 데이터, 컴퓨터, 의학을 하는 사람이라는 사실을 설명이 아니라 그림이 말한다.
+
+- **그림:** 프로젝트마다 ASCII 3D 형태 하나. 심장(첫 화면), 캡슐(ReguTrial AI), 안장면(DEFINES), 뇌(LLM 환각), 관상동맥(QCA), 눈(임상 예측).
+  그림은 주제를 상징할 뿐 결과물이나 환자 데이터가 아니다. 실제 결과는 그 아래 진짜 figure가 보여 준다.
+- **키워드:** 그림 둘레에 최대 4개. 글자로 된 선이 그림에 닿는다. 문구는 `data.ts`의 `keywords`.
+- **얼굴:** About에 `public/portrait.png`를 글자로 옮긴 옆모습. 사진을 바꾸면 `scripts/ascii/portrait.py`로 다시 만든다.
+- **이름:** 영문 Hojae Lee만 쓴다. 한글 이름은 화면에 쓰지 않는다.
+
+| token | light | dark | 용도 |
+|---|---|---|---|
+| paper | `#FFFFFF` | `#0F1214` | 바탕 |
+| ink | `#14171A` | `#E8EBED` | 본문, 윤곽선 |
+| quiet | `#646B72` | `#9AA2A9` | 보조 글 |
+| tone | `#F3F5F7` | `#E4E8EB` | figure 받침 (figure가 흰 바탕이라 다크에서도 밝다) |
+| artery | `#B8211A` | `#FA7363` | 유일한 강조색: 동맥, 호버, 포커스 |
+
+- **다크 모드:** 저장된 선택이 우선, 없으면 시스템 설정. 라이트는 그늘이, 다크는 빛이 글자를 채운다(네거티브가 되지 않게). 동맥은 양쪽 모두 가장 진하다.
+- **글꼴:** Geist(본문), Geist Mono(그림, 키워드). 셀프호스팅. 본문 16px, 제목 22~24px, 가장 작은 글자 14px.
+- **배치:** 900px 이상은 왼쪽 고정 목차 300px + 오른쪽 한 단. 그 아래는 한 단. 구분은 여백으로만 하고 선, 카드, 그림자, 둥근 모서리는 쓰지 않는다.
+- **움직임:** 기본 스크롤만 쓴다. 그림은 처음 보일 때 한 번 채워지고(640ms), 가리킨 프로젝트로 바뀌고(640ms), 끌면 돈다. 멈추면 그리기도 멈춘다. `prefers-reduced-motion`이면 정지.
+- **WebGL:** 이 용도로만 허용. 첫 글이 나온 뒤에 불러오고, 안 되면 글자 정지 그림과 키워드가 그대로 남는다.
+- **쓰지 않는 것:** 발광, 그라디언트, 터미널 프롬프트, 깜빡이는 커서, 대문자 소제목, 번호 매긴 섹션, 스크롤 가로채기.
 
 ## Product Context
 - **What this is:** 이호재(Hojae Lee)의 학술 개인 사이트 — healthcare AI 연구자의 논문·프로젝트·근거 포트폴리오.
@@ -181,3 +209,4 @@ yash의 "무대 위 쇼케이스"는 프로젝트 카드·다크 무대와 동�
 | 2026-08-09 | 실측 표본 7곳으로 확대, sticky-stack 겹침 장 넘김(CSS-only, 최대 1곳) 선택 사양 추가, 커튼 오버레이·스크롤 하이재킹·인트로 잠금 금지를 실측 근거로 격상 | 추가 실측 5곳: produx.design(SOTD 8/9: sticky-stack, `page-transition-overlay` z-9999999 커튼, clip-path 메뉴 와이프), noartmusic.com(SOTD 8/6: 로더 바 커튼), showcase.noomoagency.com(SOTD 8/1: 완전 하이재킹 — scrollTo 무시), seunghyuk.com(lenis-stopped 인트로 잠금), gionatannese.com(무스크롤 WebGL 홈) |
 | 2026-08-10 | Direction v2 "Clinical Console" 제안 작성 (yashahire.info × zui.ooo 합본 — 콘솔=뼈대, 쇼케이스=살, 클레임=세리프 유지) | 사용자 요청. 두 사이트 헤드리스 실측 (yash: 딥다크+골드+미디어 카드+키워드 하이라이트 / zui: Geist Mono 터미널 OS+상태 헤더+키-값+넘버드 내비). 적용 범위는 사용자 결정 대기 |
 | 2026-08-10 | Clinical Console **S1–S3 구현·배포** + 커서 반응 혈관 필드(SVG, 세그먼트명 라벨) 추가. yash식 마우스 반응 배경은 사용자 분석(3단계: 정규화→lerp→반영)을 SVG로 이식 — WebGL 금지 유지 | 사용자 S1~S3 선택. critic 리뷰 8건 수정(rAF 무한 루프→settle 시 자동 정지+inert 휴면, 노드 발광 무효→저불투명 그룹 밖으로 분리, 모바일 헤더 여백 px-safe 등) |
+| 2026-12-27 | Direction v3 **Atlas** 채택 (흰 바탕 + ASCII 3D 도감, 라이트/다크, 키워드 이름표, ASCII 얼굴). WebGL 금지를 이 용도에 한해 해제 | 사용자 요청: "data computer medical", ASCII 3D + biomedical, 깔끔한 스크롤(tylerwkim.site, jihyunp.com). 시안 Scan과 Atlas 중 Atlas 선택 |

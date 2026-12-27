@@ -25,9 +25,29 @@ export interface Publication {
   citations?: number;
 }
 
+// The ASCII drawings. Their geometry lives in src/ascii; only the text
+// alternatives are copy.
+export type DrawingId = 'heart' | 'capsule' | 'saddle' | 'brain' | 'coronary' | 'eye';
+
 export interface Project {
   id: string;
   title: string;
+  // Home page: a shorter title and description, the drawing that stands for the
+  // project, up to four keywords set around it, and one true figure if public.
+  shortTitle?: string;
+  summary?: string;
+  drawing: DrawingId;
+  keywords: string[];
+  // Switches the drawing between the outcomes a project covers.
+  outcomes?: { label: string; drawing: DrawingId }[];
+  figure?: {
+    src: string;
+    width: number;
+    height: number;
+    alt: string;
+    caption: string;
+    kind: 'screen' | 'chart' | 'image';
+  };
   subtitle?: string;
   period?: string;          // e.g. "2025 – 2026"
   status?: string;          // e.g. "Deployed", "Ongoing", "Published"
@@ -110,7 +130,6 @@ export const scholarTotals = {
 
 export const profile = {
   name: 'Hojae Lee',
-  nameKr: '이호재',
   role: 'AI Engineer & Researcher: LLM Agents, Multimodal AI, Healthcare',
   affiliation: '',
   location: 'Seoul, Republic of Korea',
@@ -140,7 +159,7 @@ export const profile = {
     'My research focuses on two problems where wrong answers have consequences: automated coronary vessel analysis, where a mis-measured diameter can alter a treatment decision, and LLM reliability in scientific Q&A, where a hallucinated fact can mislead the person relying on it. Both problems share a common question: how do you make a learned system behave as if it understands the rules, not just the patterns?',
     'I have published 24 peer-reviewed journal articles (6 as first or co-first author, 1 as co-corresponding author; 572 citations, h-index 13) in venues including The Lancet Regional Health, JMIR, and Scientific Reports.',
     'As a fully funded MSIT/IITP government fellow, I conducted applied AI research at the University of Toronto, in collaboration with the MIT ChatTutor team — implementing `PEFT` and soft prompting with 0.78–0.94% of full fine-tuning’s trainable parameters (200k vs. 20–25M), then extending the system with a physics ontology-based `KG-RAG` pipeline grounded in Chain-of-Knowledge. The parameter-efficient model improved on lightweight baselines but remained below full fine-tuning.',
-    'Across both problems my method is the same: rather than reaching for the newest technique, I first ask whether it actually fits the problem, then verify it with experiments. My mathematics background is the engine of this — it lets me reason about *why* a model\'s output should be trusted, not just whether it scores well. I want to build AI systems that people can check and rely on in real work.',
+    'Across both problems my method is the same: rather than reaching for the newest technique, I first ask whether it actually fits the problem, then verify it with experiments. My mathematics background is the engine of this: it lets me reason about *why* a model\'s output should be trusted, not just whether it scores well. I want to build AI systems that people can check and rely on in real work.',
   ],
   // Research-approach statement (Pranav-style "how I work" block).
   approach: [
@@ -201,55 +220,52 @@ export const consoleMeta = {
   },
 };
 
-export const sectionLabels = {
-  projects: 'Featured Evidence',
-  publications: 'Publications',
-  experience: 'Experience',
-  news: 'Notes',
-  about: 'About',
-} as const;
-
 export const siteCopy = {
-  hero: {
-    eyebrow: "The healthcare AI researcher. That's Hojae.",
-    portfolioLabel: 'portfolio',
-    portraitLabel: 'Healthcare AI',
-    workCta: 'Selected work',
-    // Console register (Direction v2) — the hero introduces itself the way a
-    // system would: a prompt, then key-value facts.
-    console: {
-      prompt: 'whoami',
-      focusLabel: 'FOCUS',
-      baseLabel: 'BASE',
-      scholarLabel: 'SCHOLAR',
-      contactLabel: 'CONTACT',
-      scholarLine: `${scholarTotals.publications} peer-reviewed journal articles · ${scholarTotals.citations}+ citations · h-index ${scholarTotals.hIndex}`,
-    },
-  },
+  skip: 'Skip to projects',
+  nav: { work: 'Work', papers: 'Papers', experience: 'Experience', about: 'About', contact: 'Contact' },
+  toDark: 'Dark mode',
+  toLight: 'Light mode',
+  keywordsLabel: 'Keywords',
   projects: {
-    title: 'Built for evidence,\nmade to hold up.',
-    intro:
-      'Selected systems across medical imaging, reliable language models, and clinically grounded machine learning.',
     allCta: 'All projects',
-    caseStudyLabel: 'case study',
+    caseStudyLabel: 'Case study',
+    outcomesLabel: 'Outcome shown in the drawing',
   },
   publications: {
-    intro: `${scholarTotals.publications} peer-reviewed journal articles: 7 clinical prediction modeling studies and 17 epidemiological studies. The full record is on Google Scholar.`,
-    scholarCta: 'View full record on Google Scholar',
+    title: 'Selected papers',
+    intro: `${scholarTotals.publications} peer-reviewed journal articles: 7 clinical prediction modeling studies and 17 epidemiological studies.`,
+    scholarCta: 'Full record on Google Scholar',
+    showAll: `Show all ${scholarTotals.publications} articles`,
+    showSelected: 'Show selected papers only',
   },
   experience: {
-    title: 'About the work\n(&) the journey',
-    intro:
-      'From mathematics to clinical AI — a path shaped by building, publishing, and testing systems where evidence matters.',
-    cvCta: 'Full CV',
+    title: 'Experience',
+    cvCta: 'Full CV (PDF)',
     educationLabel: 'Education',
-    honorsLabel: 'Honors & awards',
+    honorsLabel: 'Honors and awards',
   },
   about: {
-    title: 'Research,\napplied differently.',
+    title: 'About',
+    portraitAlt: 'Hojae Lee in profile, wearing glasses and a suit, drawn in text characters.',
     practiceLabel: 'Areas of practice',
   },
+  news: { title: 'Recent updates' },
+  contact: { title: 'Contact' },
 } as const;
+
+// Text alternatives for the ASCII drawings.
+export const drawings: Record<DrawingId, string> = {
+  heart:
+    'A human heart seen from the front, drawn in text characters, with the coronary arteries in red.',
+  capsule:
+    'A drug capsule opened in two, its granules between the halves, drawn in text characters.',
+  saddle: 'A saddle surface with its coordinate grid, drawn in text characters.',
+  brain:
+    'A human brain from the side with its folds, cerebellum and brainstem, drawn in text characters.',
+  coronary:
+    'The coronary artery tree without the heart, rising to the root of the aorta, drawn in red text characters.',
+  eye: 'A human eye cut in half to show the lens, the retinal vessels and the optic nerve, drawn in text characters.',
+};
 
 // -----------------------------------------------------------------------------
 // PUBLICATIONS
@@ -573,6 +589,9 @@ export const projects: Project[] = [
     // No gallery on purpose: no public screenshots yet. Cards and the detail
     // page fall back to a text-only layout.
     id: 'proj-regutrial',
+    shortTitle: 'ReguTrial AI',
+    drawing: 'capsule',
+    keywords: ['Multi-agent', 'LLMs', 'FDA and MFDS guidance', 'Cited evidence'],
     title: 'ReguTrial AI: Multi-Agent Review of Clinical-Trial Protocols',
     period: '2026 – Present',
     status: 'Ongoing',
@@ -594,6 +613,19 @@ export const projects: Project[] = [
   },
   {
     id: 'proj-defines',
+    shortTitle: 'DEFINES',
+    summary:
+      'A LangGraph-based multi-agent workflow to constrain a VLM toward verifiable reasoning. The research powers a live AI problem-bank platform for Korean mathematics teachers.',
+    drawing: 'saddle',
+    keywords: ['Multi-agent VLM', 'LangGraph', 'Knowledge graph', 'OCR'],
+    figure: {
+      src: '/projects/defines-home.png',
+      width: 1600,
+      height: 1000,
+      alt: 'DEFINES Math landing page, an AI partner for Korean mathematics teachers',
+      caption: 'The live platform at defines-lab.com, in Korean.',
+      kind: 'screen',
+    },
     mediaKind: 'product',
     title: 'DEFINES — Hallucination Suppression in Multimodal Math Reasoning',
     subtitle: 'Multi-agent VLM · LangGraph · Knowledge-graph retrieval',
@@ -651,6 +683,18 @@ export const projects: Project[] = [
   },
   {
     id: 'proj-llm',
+    summary:
+      'PEFT and soft prompting with only 0.78 to 0.94% of full fine-tuning’s trainable parameters. The approach improved on lightweight baselines but remained below full fine-tuning.',
+    drawing: 'brain',
+    keywords: ['PEFT', 'Soft prompting', 'KG-RAG', 'Physics ontology'],
+    figure: {
+      src: '/projects/llm-performance.png',
+      width: 2320,
+      height: 1718,
+      alt: 'Bar chart of model accuracy on ScienceQA and SciQ: the soft-prompt model reaches 43.16 and 42.3 percent, full fine-tuning 91.1 and 91.5 percent',
+      caption: 'Model accuracy on ScienceQA and SciQ.',
+      kind: 'chart',
+    },
     mediaKind: 'research',
     mediaLabel: 'BENCHMARK / FIGURE 01',
     title: 'Mitigating LLM Hallucinations in Scientific Q&A',
@@ -705,6 +749,19 @@ export const projects: Project[] = [
   },
   {
     id: 'proj-stent-marker',
+    summary:
+      'Refines vessel contours, locates bifurcations, and measures vessel diameters in millimeters. Murray’s law served as a physiological consistency check (R² > 0.8 on more than 1,190 screened bifurcations).',
+    drawing: 'coronary',
+    keywords: ['Contour refinement', 'Centerlines', 'Bifurcations', 'Diameter in mm'],
+    figure: {
+      src: '/projects/qca-angiogram.webp',
+      width: 1679,
+      height: 1596,
+      alt: 'Coronary angiogram with the refined vessel contour, centerline and labelled bifurcation points',
+      caption:
+        'Pipeline output on a routine 2D angiogram: refined vessel contour in cyan, centerline in yellow, and the detected bifurcation.',
+      kind: 'image',
+    },
     mediaKind: 'clinical',
     mediaLabel: 'QCA REVIEW',
     title: 'Quantitative Coronary Angiography Pipeline',
@@ -771,6 +828,24 @@ export const projects: Project[] = [
   },
   {
     id: 'proj-outcomes',
+    summary:
+      'ML risk models for neurodegenerative, cardiovascular, and diabetic-retinopathy outcomes in T2D patients, derived and externally validated across two independent Korean cohorts.',
+    drawing: 'eye',
+    keywords: ['XGBoost', 'SHAP', 'External validation', 'Two Korean cohorts'],
+    outcomes: [
+      { label: 'Neurodegenerative', drawing: 'brain' },
+      { label: 'Cardiovascular', drawing: 'heart' },
+      { label: 'Diabetic retinopathy', drawing: 'eye' },
+    ],
+    figure: {
+      src: '/projects/cvd-roc.jpg',
+      width: 645,
+      height: 653,
+      alt: 'Random-forest ROC curves across tenfold cross-validation, mean AUC 0.83',
+      caption:
+        'The cardiovascular-disease risk model (Scientific Reports, 2024): mean AUC 0.83 ± 0.02 across tenfold cross-validation, falling to 0.72 on the independent external cohort.',
+      kind: 'chart',
+    },
     mediaKind: 'research',
     mediaLabel: 'VALIDATION / FIGURE 01',
     title: 'Clinical Outcome Prediction at Population Scale',
@@ -971,7 +1046,7 @@ export const contacts: ContactLink[] = [
 export const news: NewsItem[] = [
   {
     date: '2026-01',
-    text: 'Completed a geometric QCA pipeline for 2D coronary angiograms — contour refinement, bifurcation localization, and diameter measurement over RCA/LAD/LCX.',
+    text: 'Completed a geometric QCA pipeline for 2D coronary angiograms: contour refinement, bifurcation localization, and diameter measurement over RCA/LAD/LCX.',
   },
   {
     date: '2025-02',
@@ -980,7 +1055,7 @@ export const news: NewsItem[] = [
   },
   {
     date: '2025-01',
-    text: 'Co-authored paper published in The Lancet Regional Health — Western Pacific on decade-long trends in cardiovascular-kidney-metabolic syndrome in South Korea.',
+    text: 'Co-authored paper published in The Lancet Regional Health – Western Pacific on decade-long trends in cardiovascular-kidney-metabolic syndrome in South Korea.',
     href: 'https://doi.org/10.1016/j.lanwpc.2025.101474',
   },
   {

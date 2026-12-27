@@ -8,7 +8,7 @@ export default function Footer() {
         <div className="grid gap-8 md:grid-cols-12 md:items-end">
           <div className="md:col-span-8">
             <p className="font-serif text-5xl font-medium leading-none tracking-[-0.04em] text-ink-900 sm:text-7xl dark:text-ink-50">
-              {profile.nameKr} · {profile.name}
+              {profile.name}
             </p>
           </div>
           <a
