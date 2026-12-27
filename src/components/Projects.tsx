@@ -21,7 +21,7 @@ function SelectedWork({ p, index }: { p: (typeof projects)[number]; index: numbe
         to={`/projects/${p.id}`}
         viewTransition
         onClick={markProjectEnter}
-        className="nesh-work-link"
+        className={p.gallery?.length ? 'nesh-work-link' : 'nesh-work-link nesh-work-link-text'}
         aria-label={`${p.title} — ${siteCopy.projects.caseStudyLabel}`}
       >
         <div className="io-rise nesh-work-copy" style={{ '--d': '90ms' } as CSSProperties}>
@@ -44,10 +44,12 @@ function SelectedWork({ p, index }: { p: (typeof projects)[number]; index: numbe
           </div>
         </div>
 
-        <div className="io-clip nesh-work-media" style={{ '--d': '130ms' } as CSSProperties}>
-          <BrowserFrame p={p} active={visible} />
-          <span className="nesh-work-arrow"><ArrowUpRight size={20} /></span>
-        </div>
+        {p.gallery?.length ? (
+          <div className="io-clip nesh-work-media" style={{ '--d': '130ms' } as CSSProperties}>
+            <BrowserFrame p={p} active={visible} />
+            <span className="nesh-work-arrow"><ArrowUpRight size={20} /></span>
+          </div>
+        ) : null}
       </Link>
 
       {p.metrics && (

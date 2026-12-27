@@ -55,18 +55,23 @@ function ProjectRow({
         {p.status && <span className="badge-soft lg:mt-3">{p.status}</span>}
       </div>
 
-      <Link
-        to={`/projects/${p.id}`}
-        viewTransition
-        onClick={markProjectEnter}
-        aria-label={`${p.title} — case study`}
-        className="io-clip group block lg:col-span-4"
-        style={{ '--d': '130ms' } as CSSProperties}
-      >
-        <BrowserFrame p={p} active={visible} />
-      </Link>
+      {p.gallery?.length ? (
+        <Link
+          to={`/projects/${p.id}`}
+          viewTransition
+          onClick={markProjectEnter}
+          aria-label={`${p.title} — case study`}
+          className="io-clip group block lg:col-span-4"
+          style={{ '--d': '130ms' } as CSSProperties}
+        >
+          <BrowserFrame p={p} active={visible} />
+        </Link>
+      ) : null}
 
-      <div className="io-rise lg:col-span-6" style={{ '--d': '90ms' } as CSSProperties}>
+      <div
+        className={p.gallery?.length ? 'io-rise lg:col-span-6' : 'io-rise max-w-3xl lg:col-span-10'}
+        style={{ '--d': '90ms' } as CSSProperties}
+      >
         {p.period && (
           <span className="font-mono text-xs text-ink-400 dark:text-ink-500">{p.period}</span>
         )}

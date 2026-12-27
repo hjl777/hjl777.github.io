@@ -567,6 +567,29 @@ export const publications: Publication[] = [
 // -----------------------------------------------------------------------------
 export const projects: Project[] = [
   {
+    // No gallery on purpose: no public screenshots yet. Cards and the detail
+    // page fall back to a text-only layout.
+    id: 'proj-regutrial',
+    title: 'ReguTrial AI: Multi-Agent Review of Clinical-Trial Protocols',
+    period: '2026 – Present',
+    status: 'Ongoing',
+    featured: true,
+    collaboration: 'Kyung Hee University, Industry-Academic Cooperation Foundation',
+    description:
+      'A multi-agent system that assesses clinical-trial protocols against FDA and MFDS regulatory guidance and ties each assessment to cited evidence.',
+    stack: ['Multi-agent', 'LLMs'],
+    caseStudy: [
+      {
+        heading: 'My contribution',
+        body: 'I designed the model architecture, the dataset, and the front and back ends. This is a team project.',
+      },
+      {
+        heading: 'Recognition',
+        body: 'Finalist, 4th JUMP AI Drug Discovery Competition, 2026 (regulatory response and intelligent clinical-trial design track).',
+      },
+    ],
+  },
+  {
     id: 'proj-stent-marker',
     mediaKind: 'clinical',
     mediaLabel: 'QCA REVIEW',
@@ -711,7 +734,7 @@ export const projects: Project[] = [
       },
       {
         heading: 'My contribution',
-        body: 'I designed the LangGraph multi-agent workflow, the knowledge-graph retrieval schema the agents query, and the self-built PyTorch OCR pipeline that turns scanned test papers into clean LaTeX for the system to reason over.',
+        body: 'I designed the LangGraph multi-agent workflow, the knowledge-graph retrieval schema the agents query, and the self-built PyTorch OCR pipeline that turns scanned test papers into clean LaTeX for the system to reason over. The agents extract formulas from scanned exams and check them against a curriculum knowledge graph. I prepared formula-level ground truth to evaluate this step.',
       },
       {
         heading: 'Method',
@@ -835,6 +858,15 @@ export const qcaEvidenceStackLabels = {
 // -----------------------------------------------------------------------------
 export const experience: ExperienceItem[] = [
   {
+    role: 'Researcher',
+    org: 'Kyung Hee University Industry-Academic Cooperation Foundation',
+    location: 'Seoul, KR',
+    period: '2026.10 – Present',
+    bullets: [
+      'ReguTrial AI — a multi-agent system that assesses clinical-trial protocols against FDA and MFDS regulatory guidance and ties each assessment to cited evidence.',
+    ],
+  },
+  {
     role: 'Research Assistant',
     org: 'Asan Medical Center — Biomedical Engineering Research Center',
     location: 'Seoul, KR',
@@ -892,6 +924,11 @@ export const experience: ExperienceItem[] = [
 // HONORS & AWARDS (rendered inside Experience section as a side card)
 // -----------------------------------------------------------------------------
 export const honors: { title: string; org: string; year: string }[] = [
+  {
+    title: 'Finalist, 4th JUMP AI Drug Discovery Competition',
+    org: 'ReguTrial AI — regulatory response and intelligent clinical-trial design track',
+    year: '2026',
+  },
   {
     title: 'Ministry of Science and ICT (IITP) Fellowship',
     org: 'Fully funded Applied AI program at the University of Toronto',

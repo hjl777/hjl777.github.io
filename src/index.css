@@ -621,6 +621,13 @@ html[data-route-motion] ::view-transition-group(root) {
 .nesh-work-row:last-child { border-bottom: 1px solid rgba(255,255,255,.22); }
 .nesh-work-index { display: flex; justify-content: space-between; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .65rem; color: rgba(255,255,255,.45); text-transform: uppercase; letter-spacing: .12em; }
 .nesh-work-link { display: grid; grid-template-columns: minmax(0, .9fr) minmax(340px, 1.1fr); gap: clamp(2.5rem, 6vw, 7rem); align-items: center; margin-top: 2rem; }
+/* Text-only card (project without a gallery): the copy spans both columns, with
+   the title left and the summary where the figure would sit. */
+.nesh-work-link-text { display: block; }
+.nesh-work-link-text .nesh-work-copy { display: grid; grid-template-columns: minmax(0, .9fr) minmax(340px, 1.1fr); column-gap: clamp(2.5rem, 6vw, 7rem); }
+.nesh-work-link-text .nesh-work-copy > :first-child { grid-column: 1 / -1; }
+.nesh-work-link-text .nesh-work-copy > h3 { grid-row: 2 / span 2; }
+.nesh-work-link-text .nesh-work-copy > p { font-size: 1.05rem; color: rgba(255,255,255,.72); }
 .nesh-work-copy h3 { max-width: 13ch; margin-top: 1.1rem; font-size: clamp(2rem, 4.4vw, 3.25rem); font-weight: 500; line-height: 1; letter-spacing: -.04em; transition: transform 500ms cubic-bezier(.16,1,.3,1); }
 .nesh-work-link:hover .nesh-work-copy h3 { transform: translateX(12px); }
 .nesh-work-copy > p { max-width: 35rem; margin-top: 1.8rem; color: rgba(255,255,255,.58); line-height: 1.65; font-size: .86rem; }
@@ -682,6 +689,7 @@ html[data-route-motion] ::view-transition-group(root) {
   .hero-portrait-wrap { max-width: 33rem; padding-top: 0; }
   .nesh-projects-intro, .nesh-journey-head > div:last-child { justify-self: start; }
   .nesh-work-link { grid-template-columns: 1fr; }
+  .nesh-work-link-text .nesh-work-copy { display: block; }
   .nesh-work-metrics { margin-left: 0; }
   .nesh-timeline > li { grid-template-columns: 90px 1fr; }
   .nesh-timeline-detail { grid-column: 2; }

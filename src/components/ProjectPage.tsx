@@ -218,9 +218,11 @@ export default function ProjectPage() {
           </div>
         </div>
 
-        <div className="detail-frame-enter mt-12">
-          <BrowserFrame p={project} active priority />
-        </div>
+        {project.gallery?.length ? (
+          <div className="detail-frame-enter mt-12">
+            <BrowserFrame p={project} active priority />
+          </div>
+        ) : null}
 
         <div className="detail-body">
           {project.metrics && (
