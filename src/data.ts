@@ -312,7 +312,7 @@ export const publications: Publication[] = [
     title:
       'National prevalence of smoking among adolescents at tobacco tax increase and COVID-19 pandemic in South Korea, 2005–2022',
     authors:
-      'S Hong*, S Woo*, S Kim, J Park, M Lee, S Kim, A Koyanagi, L Smith, … **H Lee¶**, DK Yon¶',
+      'S Hong*, S Woo*, S Kim, J Park, M Lee, S Kim, A Koyanagi, L Smith, … J Oh¶, **H Lee¶**, DK Yon¶',
     venue: 'Scientific Reports',
     year: 2024,
     month: 'Apr',
@@ -328,7 +328,7 @@ export const publications: Publication[] = [
     title:
       'National prevalence of atopic dermatitis in Korean adolescents from 2009 to 2022',
     authors:
-      'M Kattih*, **H Lee***, H Jo*, J Jeong*, H Kim*, J Park, H Yang, A Nguyen, HJ Kim, et al.',
+      'M Kattih*, **H Lee***, H Jo*, J Jeong*, H Kim*, J Park*, H Yang, A Nguyen, HJ Kim, et al.',
     venue: 'Scientific Reports',
     year: 2024,
     month: 'May',
@@ -671,7 +671,7 @@ export const projects: Project[] = [
     caseStudy: [
       {
         heading: 'Research problem',
-        body: 'University-level physics Q&A (MIT ChatTutor, 6.2410) needs answers that are factually reliable, but a hallucinated fact can mislead a student. The added constraint: the fix had to be light enough for the service to self-host, so full fine-tuning of a large model was off the table.',
+        body: 'University-level physics Q&A, studied in collaboration with the MIT ChatTutor team, needs answers that are factually reliable, but a hallucinated fact can mislead a student. The added constraint: the fix had to be light enough for the service to self-host, so full fine-tuning of a large model was off the table.',
       },
       {
         heading: 'My contribution',
@@ -803,7 +803,7 @@ export const projects: Project[] = [
         src: '/projects/cvd-importance.jpg',
         alt: 'Top-15 random-forest feature importances for cardiovascular-disease prediction',
         caption:
-          'Top-15 feature importances from the same model — creatinine, HbA1c, and liver-enzyme ranges lead, and the fact that the *range* (fluctuation) of these labs outranks their baseline values is the kind of clinician-interpretable signal the XAI layer is built to surface.',
+          'Top-15 feature importances from the same model — creatinine, HbA1c, and liver-enzyme ranges lead, and the fact that the range (fluctuation) of these labs outranks their baseline values is the kind of clinician-interpretable signal the XAI layer is built to surface.',
       },
     ],
   },
@@ -981,7 +981,7 @@ export const news: NewsItem[] = [
   {
     date: '2025-01',
     text: 'Co-authored paper published in The Lancet Regional Health — Western Pacific on decade-long trends in cardiovascular-kidney-metabolic syndrome in South Korea.',
-    href: 'https://doi.org/10.1016/j.lanwpc.2024.101329',
+    href: 'https://doi.org/10.1016/j.lanwpc.2025.101474',
   },
   {
     date: '2024-10',

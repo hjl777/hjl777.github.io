@@ -118,13 +118,13 @@ export default function Publications() {
           </div>
 
           {/* Filter tabs */}
-          <div className="inline-flex rounded-full border border-ink-200 bg-white p-1 shadow-sm dark:border-ink-800 dark:bg-ink-900">
+          <div className="inline-flex max-w-full flex-wrap rounded-2xl border sm:rounded-full border-ink-200 bg-white p-1 shadow-sm dark:border-ink-800 dark:bg-ink-900">
             {FILTERS.map((f) => (
               <button
                 key={f}
                 onClick={() => setFilter(f)}
                 className={[
-                  'inline-flex items-center gap-1 rounded-full px-2 py-1.5 text-xs sm:gap-1.5 sm:px-3.5 font-medium transition-colors duration-200',
+                  'inline-flex items-center gap-1 rounded-full px-1.5 py-1.5 text-xs sm:gap-1.5 sm:px-3.5 font-medium transition-colors duration-200',
                   filter === f
                     ? 'bg-ink-900 text-white shadow-sm dark:bg-[#1f7a55]'
                     : 'text-ink-500 hover:text-ink-800 dark:text-ink-400 dark:hover:text-ink-100',

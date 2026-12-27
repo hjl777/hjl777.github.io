@@ -60,7 +60,7 @@
     @apply font-serif text-[clamp(3.4rem,6.2vw,6.5rem)] font-medium leading-[0.92] tracking-[-0.055em];
   }
   .page-display {
-    @apply font-serif text-[clamp(3.5rem,6vw,5.5rem)] font-medium leading-[0.96] tracking-[-0.04em] text-ink-900 dark:text-ink-50;
+    @apply font-serif text-[clamp(2.5rem,min(13vw,max(3.5rem,6vw)),5.5rem)] font-medium leading-[0.96] tracking-[-0.04em] text-ink-900 dark:text-ink-50;
   }
   .section-kicker {
     @apply mb-4 inline-flex items-center gap-2 font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-clinic-700 dark:text-clinic-400;
@@ -359,7 +359,7 @@ html[data-route-motion] ::view-transition-group(root) {
   padding-bottom: 0.9rem;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.65rem;
-  line-height: 1;
+  line-height: 1.5;
   text-transform: uppercase;
   letter-spacing: 0.16em;
 }
@@ -378,6 +378,9 @@ html[data-route-motion] ::view-transition-group(root) {
   text-transform: uppercase;
   letter-spacing: 0.12em;
 }
+
+/* Only the role may wrap; location and year stay on one line. */
+.hero-meta > :not(:first-child) { flex-shrink: 0; white-space: nowrap; }
 
 /* Console register (Direction v2) ------------------------------------------ */
 .hero-prompt {
@@ -703,8 +706,7 @@ html[data-route-motion] ::view-transition-group(root) {
      root font size. */
   .nesh-hero { padding-top: calc(72px + 2.5rem); }
   .nesh-display { font-size: clamp(3rem, 13vw, 4.25rem); }
-  .hero-meta { line-height: 1.5; letter-spacing: 0.1em; }
-  .hero-meta > :last-child { flex-shrink: 0; }
+  .hero-meta { letter-spacing: 0.1em; }
   .hero-grid { gap: 2.5rem; }
   .hero-scroll { display: none; }
   .nesh-projects, .nesh-journey, .nesh-about { padding-block: 6rem; }

@@ -169,7 +169,7 @@ export default function ProjectPage() {
           <ArrowLeft size={15} /> All projects
         </Link>
 
-        <div className="mt-12 grid gap-10 border-b border-ink-300 pb-12 md:grid-cols-12 md:items-end dark:border-ink-700">
+        <div className="mt-12 grid grid-cols-1 gap-10 border-b border-ink-300 pb-12 md:grid-cols-12 md:items-end dark:border-ink-700">
           <div className="md:col-span-9">
             <div className="enter-item section-kicker" style={delay(60)}>
               Research & Projects

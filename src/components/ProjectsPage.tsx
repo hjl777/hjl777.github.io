@@ -94,7 +94,12 @@ function ProjectRow({
           </p>
         )}
 
-        <p className="mt-5 line-clamp-3 text-sm leading-relaxed text-ink-600 dark:text-ink-400">
+        <p
+          className={[
+            'mt-5 text-sm leading-relaxed text-ink-600 dark:text-ink-400',
+            p.gallery?.length ? 'line-clamp-3' : '',
+          ].join(' ')}
+        >
           {p.description}
         </p>
 

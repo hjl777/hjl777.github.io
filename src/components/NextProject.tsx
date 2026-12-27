@@ -28,7 +28,10 @@ export default function NextProject({ current }: { current: Project }) {
         className="group grid grid-cols-1 gap-8 md:grid-cols-12 md:items-center"
       >
         <div className={next.gallery?.length ? 'io-rise md:col-span-7' : 'io-rise md:col-span-12'}>
-          <h2 className="font-serif text-4xl font-medium leading-[1.02] tracking-tight text-ink-900 transition-colors duration-200 group-hover:text-clinic-700 sm:text-5xl dark:text-ink-50 dark:group-hover:text-clinic-300">
+          <h2
+            style={{ viewTransitionName: `project-title-${next.id}` } as React.CSSProperties}
+            className="font-serif text-4xl font-medium leading-[1.02] tracking-tight text-ink-900 transition-colors duration-200 group-hover:text-clinic-700 sm:text-5xl dark:text-ink-50 dark:group-hover:text-clinic-300"
+          >
             {next.title}
           </h2>
           <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-clinic-700 dark:text-clinic-300">
