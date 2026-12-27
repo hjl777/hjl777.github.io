@@ -7,7 +7,7 @@ import {
 } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, Users, X, ZoomIn } from 'lucide-react';
-import { projects, type Project } from '../data';
+import { projects, siteTitle, type Project } from '../data';
 import { consumeProjectEnter, markSharedEnter, prefersReducedMotion } from '../lib/motion';
 import { useReveal } from '../hooks/useReveal';
 import BrowserFrame from './BrowserFrame';
@@ -130,9 +130,9 @@ export default function ProjectPage() {
   useEffect(() => {
     document.title = project
       ? `${project.title} — Hojae Lee`
-      : 'Hojae Lee — Healthcare AI Researcher';
+      : siteTitle;
     return () => {
-      document.title = 'Hojae Lee — Healthcare AI Researcher';
+      document.title = siteTitle;
     };
   }, [project]);
 

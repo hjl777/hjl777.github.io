@@ -4,7 +4,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-ink-300 dark:border-ink-700">
       <div className="container-prose py-16 sm:py-24">
-        <p className="section-kicker">{profile.role.split('—')[0].trim()}</p>
+        <p className="section-kicker">{profile.role}</p>
         <div className="grid gap-8 md:grid-cols-12 md:items-end">
           <div className="md:col-span-8">
             <p className="font-serif text-5xl font-medium leading-none tracking-[-0.04em] text-ink-900 sm:text-7xl dark:text-ink-50">

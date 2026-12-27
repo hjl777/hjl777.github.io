@@ -108,7 +108,7 @@ export default function Hero() {
       <VesselField />
       <div className="container-prose relative z-10">
         <div className="hero-meta animate-hero-fade">
-          <p>{profile.role.split('·')[0].trim()}</p>
+          <p>{profile.role}</p>
           <p className="hidden sm:block">Seoul · KR</p>
           <p>{new Date().getFullYear()} {siteCopy.hero.portfolioLabel}</p>
         </div>
@@ -160,7 +160,7 @@ export default function Hero() {
         <dl className="hero-console animate-hero-fade">
           <div>
             <dt>{siteCopy.hero.console.focusLabel}</dt>
-            <dd>{profile.role.split('—')[1]?.trim() ?? profile.role}</dd>
+            <dd>{profile.role.split(':')[1]?.trim() ?? profile.role}</dd>
           </div>
           <div>
             <dt>{siteCopy.hero.console.baseLabel}</dt>

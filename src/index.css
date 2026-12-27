@@ -354,6 +354,7 @@ html[data-route-motion] ::view-transition-group(root) {
 .hero-meta {
   display: flex;
   justify-content: space-between;
+  gap: 1.5rem;
   border-bottom: 1px solid rgba(0, 0, 0, 0.24);
   padding-bottom: 0.9rem;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -624,9 +625,10 @@ html[data-route-motion] ::view-transition-group(root) {
 /* Text-only card (project without a gallery): the copy spans both columns, with
    the title left and the summary where the figure would sit. */
 .nesh-work-link-text { display: block; }
-.nesh-work-link-text .nesh-work-copy { display: grid; grid-template-columns: minmax(0, .9fr) minmax(340px, 1.1fr); column-gap: clamp(2.5rem, 6vw, 7rem); }
+.nesh-work-link-text .nesh-work-copy { display: grid; grid-template: auto auto 1fr / minmax(0, .9fr) minmax(340px, 1.1fr); column-gap: clamp(2.5rem, 6vw, 7rem); }
 .nesh-work-link-text .nesh-work-copy > :first-child { grid-column: 1 / -1; }
 .nesh-work-link-text .nesh-work-copy > h3 { grid-row: 2 / span 2; }
+.nesh-work-link-text .nesh-work-stack { align-self: start; }
 .nesh-work-link-text .nesh-work-copy > p { font-size: 1.05rem; color: rgba(255,255,255,.72); }
 .nesh-work-copy h3 { max-width: 13ch; margin-top: 1.1rem; font-size: clamp(2rem, 4.4vw, 3.25rem); font-weight: 500; line-height: 1; letter-spacing: -.04em; transition: transform 500ms cubic-bezier(.16,1,.3,1); }
 .nesh-work-link:hover .nesh-work-copy h3 { transform: translateX(12px); }
@@ -701,6 +703,8 @@ html[data-route-motion] ::view-transition-group(root) {
      root font size. */
   .nesh-hero { padding-top: calc(72px + 2.5rem); }
   .nesh-display { font-size: clamp(3rem, 13vw, 4.25rem); }
+  .hero-meta { line-height: 1.5; letter-spacing: 0.1em; }
+  .hero-meta > :last-child { flex-shrink: 0; }
   .hero-grid { gap: 2.5rem; }
   .hero-scroll { display: none; }
   .nesh-projects, .nesh-journey, .nesh-about { padding-block: 6rem; }

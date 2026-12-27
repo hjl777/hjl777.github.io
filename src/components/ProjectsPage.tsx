@@ -9,7 +9,7 @@ import {
 } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
-import { projects } from '../data';
+import { projects, siteTitle } from '../data';
 import { markProjectEnter, markSharedEnter, prefersReducedMotion } from '../lib/motion';
 import { useReveal } from '../hooks/useReveal';
 import BrowserFrame from './BrowserFrame';
@@ -165,7 +165,7 @@ export default function ProjectsPage() {
   useEffect(() => {
     document.title = 'Projects — Hojae Lee';
     return () => {
-      document.title = 'Hojae Lee — Healthcare AI Researcher';
+      document.title = siteTitle;
       window.clearTimeout(pendingTimer.current);
     };
   }, []);

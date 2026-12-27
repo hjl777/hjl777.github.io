@@ -124,7 +124,7 @@ export default function Publications() {
                 key={f}
                 onClick={() => setFilter(f)}
                 className={[
-                  'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors duration-200',
+                  'inline-flex items-center gap-1 rounded-full px-2 py-1.5 text-xs sm:gap-1.5 sm:px-3.5 font-medium transition-colors duration-200',
                   filter === f
                     ? 'bg-ink-900 text-white shadow-sm dark:bg-[#1f7a55]'
                     : 'text-ink-500 hover:text-ink-800 dark:text-ink-400 dark:hover:text-ink-100',

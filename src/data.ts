@@ -111,7 +111,7 @@ export const scholarTotals = {
 export const profile = {
   name: 'Hojae Lee',
   nameKr: '이호재',
-  role: 'Healthcare AI Researcher — Medical Imaging · LLM Reliability · Clinical ML',
+  role: 'AI Engineer & Researcher: LLM Agents, Multimodal AI, Healthcare',
   affiliation: '',
   location: 'Seoul, Republic of Korea',
   email: 'iceanon1@gmail.com',
@@ -126,7 +126,7 @@ export const profile = {
   // Two-sentence hero bio — concrete, evidence-first. The stats line carries
   // the numbers, so this stays prose-light.
   shortBio:
-    'From `coronary-angiography` measurement to reliable `language models`, I build systems where a mis-measured vessel or a hallucinated fact would change a treatment decision — so both the number and the reasoning behind it have to hold up. My background is in *mathematics* (Korea University), and I work at the point where a model\'s output has to be trusted by a clinician, not just score well.',
+    'From `LLM agents` that tie each assessment to cited evidence to `coronary-angiography` measurement, I build systems where a hallucinated fact or a mis-measured vessel could mislead a decision — so both the number and the reasoning behind it have to hold up. My background is in *mathematics* (Korea University), and I work at the point where a model\'s output has to be trusted by a clinician, not just score well.',
   // One-line proof bar rendered under the hero stats — proper nouns over adjectives.
   credibility: [
     'The Lancet Regional Health',
@@ -140,7 +140,7 @@ export const profile = {
     'My research focuses on two problems where wrong answers have consequences: automated coronary vessel analysis, where a mis-measured diameter can alter a treatment decision, and LLM reliability in scientific Q&A, where a hallucinated fact can mislead the person relying on it. Both problems share a common question: how do you make a learned system behave as if it understands the rules, not just the patterns?',
     'I have published 24 peer-reviewed journal articles (6 as first or co-first author, 1 as co-corresponding author; 572 citations, h-index 13) in venues including The Lancet Regional Health, JMIR, and Scientific Reports.',
     'As a fully funded MSIT/IITP government fellow, I conducted applied AI research at the University of Toronto, in collaboration with the MIT ChatTutor team — implementing `PEFT` and soft prompting with 0.78–0.94% of full fine-tuning’s trainable parameters (200k vs. 20–25M), then extending the system with a physics ontology-based `KG-RAG` pipeline grounded in Chain-of-Knowledge. The parameter-efficient model improved on lightweight baselines but remained below full fine-tuning.',
-    'Across both problems my method is the same: rather than reaching for the newest technique, I first ask whether it actually fits the problem, then verify it with experiments. My mathematics background is the engine of this — it lets me reason about *why* a model\'s output should be trusted, not just whether it scores well. I am seeking a research environment where I can pursue these questions at depth.',
+    'Across both problems my method is the same: rather than reaching for the newest technique, I first ask whether it actually fits the problem, then verify it with experiments. My mathematics background is the engine of this — it lets me reason about *why* a model\'s output should be trusted, not just whether it scores well. I want to build AI systems that people can check and rely on in real work.',
   ],
   // Research-approach statement (Pranav-style "how I work" block).
   approach: [
@@ -183,12 +183,15 @@ export const profile = {
   ],
 };
 
+// Default document title; index.html repeats it for the first paint and crawlers.
+export const siteTitle = `${profile.name} — ${profile.role}`;
+
 // Console status-bar facts (Direction v2). lastSync must stay truthful —
 // update it when content meaningfully changes.
 export const consoleMeta = {
   node: 'hjl777.github.io',
   auth: 'GUEST',
-  lastSync: '2026-08',
+  lastSync: '2026-12-27',
   labels: {
     node: 'NODE',
     auth: 'AUTH',
@@ -590,6 +593,117 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: 'proj-defines',
+    mediaKind: 'product',
+    title: 'DEFINES — Hallucination Suppression in Multimodal Math Reasoning',
+    subtitle: 'Multi-agent VLM · LangGraph · Knowledge-graph retrieval',
+    period: '2025 – Present',
+    status: 'Ongoing',
+    featured: true,
+    collaboration: 'DEFINES LAB — Independent Research (continuation of the Toronto work)',
+    description:
+      'An ongoing independent extension of the Toronto hallucination research into the multimodal mathematics domain. A LangGraph-based multi-agent workflow pairs domain-specialized problem generation with knowledge-graph-based structured retrieval to constrain a VLM toward verifiable reasoning, with a self-built PyTorch OCR pipeline feeding the system. The research powers DEFINES, a live AI problem-bank platform for Korean mathematics teachers — scanned test papers are OCR-digitized into clean LaTeX, then AI agents generate variations and step-by-step solutions.',
+    links: [{ label: 'Live — defines-lab.com (Korean)', href: 'https://defines-lab.com/' }],
+    metrics: [
+      { label: 'Orchestration', value: 'Multi-agent' },
+      { label: 'Retrieval',     value: 'KG-structured' },
+      { label: 'Status',        value: 'Ongoing' },
+    ],
+    stack: ['Python', 'PyTorch', 'LangGraph', 'VLM', 'Knowledge Graphs', 'OCR'],
+    caseStudy: [
+      {
+        heading: 'Research problem',
+        body: 'Vision-language models are strong at reading math but prone to plausible-looking wrong reasoning. DEFINES asks whether structured retrieval and multi-agent decomposition can push a VLM toward verifiable, step-checkable solutions in the multimodal mathematics domain.',
+      },
+      {
+        heading: 'My contribution',
+        body: 'I designed the LangGraph multi-agent workflow, the knowledge-graph retrieval schema the agents query, and the self-built PyTorch OCR pipeline that turns scanned test papers into clean LaTeX for the system to reason over. The agents extract formulas from scanned exams and check them against a curriculum knowledge graph. I prepared formula-level ground truth to evaluate this step.',
+      },
+      {
+        heading: 'Method',
+        body: 'A LangGraph workflow pairs domain-specialized problem generation with knowledge-graph-structured retrieval to constrain the VLM, with a human-in-the-loop step for curriculum alignment and item QC.',
+      },
+      {
+        heading: 'Result & status',
+        body: 'The research powers DEFINES, a live problem-bank platform for Korean mathematics teachers: scanned papers are OCR-digitized to LaTeX, then agents generate variations and step-by-step solutions. Ongoing independent research — an extension of the Toronto hallucination work.',
+      },
+    ],
+    gallery: [
+      {
+        src: '/projects/defines-home.png',
+        alt: 'DEFINES Math landing page — an AI partner for Korean mathematics teachers',
+        caption:
+          'The live platform at defines-lab.com: “an AI partner for math teachers.” A scanned test paper becomes a searchable problem DB — the Input Scan → AI Processing → Output flow shown here is the production face of the research pipeline.',
+      },
+      {
+        src: '/projects/defines-extract.png',
+        alt: 'DEFINES problem-extraction workspace: upload, detection/OCR, save to personal DB',
+        caption:
+          'The problem-extraction workspace, powered by the self-built PyTorch OCR pipeline: teachers upload a test-paper image or PDF, problem regions are auto-detected, each problem is OCR-converted to clean LaTeX, and the results are saved to a personal problem DB.',
+      },
+      {
+        src: '/projects/defines-problems.png',
+        alt: 'DEFINES problem-bank explorer with source tree of national mock exams and school exams',
+        caption:
+          'The problem-bank explorer: problems are organized by source (KICE mock exams and CSAT, school exams by region) and by curriculum unit — the structured organization that the knowledge-graph retrieval layer is built on.',
+      },
+    ],
+  },
+  {
+    id: 'proj-llm',
+    mediaKind: 'research',
+    mediaLabel: 'BENCHMARK / FIGURE 01',
+    title: 'Mitigating LLM Hallucinations in Scientific Q&A',
+    subtitle: 'PEFT · Soft Prompting · KG-RAG',
+    period: '2023 – 2024',
+    status: 'Completed',
+    featured: true,
+    mediaFit: 'contain',
+    collaboration: 'University of Toronto, in collaboration with the MIT ChatTutor team — MSIT/IITP Government Fellowship',
+    description:
+      'Studied hallucination in university-level physics Q&A, in collaboration with the MIT ChatTutor team. Core constraint: the solution had to be efficient enough for the service to self-host. Implemented PEFT + soft prompting using only 0.78–0.94% of full fine-tuning’s trainable parameters (200k vs. 20–25M); the approach improved on lightweight baselines but remained below full fine-tuning. Extended with a physics ontology mapped to a Chain-of-Knowledge KG-RAG baseline — embedding symbolic domain constraints directly into generation. Evaluated on ScienceQA and SciQ.',
+    metrics: [
+      { label: 'Param reduction', value: '0.78–0.94% of FT params' },
+      { label: 'Datasets',        value: 'ScienceQA · SciQ' },
+      { label: 'RAG baseline',    value: 'Chain-of-Knowledge' },
+    ],
+    stack: ['Python', 'PyTorch', 'LLMs', 'PEFT', 'KG-RAG', 'HuggingFace'],
+    caseStudy: [
+      {
+        heading: 'Research problem',
+        body: 'University-level physics Q&A (MIT ChatTutor, 6.2410) needs answers that are factually reliable, but a hallucinated fact can mislead a student. The added constraint: the fix had to be light enough for the service to self-host, so full fine-tuning of a large model was off the table.',
+      },
+      {
+        heading: 'My contribution',
+        body: 'I implemented the parameter-efficient tuning (PEFT + soft prompting) and built the physics-ontology KG-RAG layer that grounds generation in symbolic domain constraints (Chain-of-Knowledge).',
+      },
+      {
+        heading: 'Method',
+        body: 'Soft prompts and PEFT adapters instead of full fine-tuning, plus a knowledge-graph retrieval layer mapped from a physics ontology so the model retrieves structured constraints rather than free text.',
+      },
+      {
+        heading: 'Evaluation & baselines',
+        body: 'Evaluated on ScienceQA and SciQ against zero-shot, retrieval, and full fine-tuning baselines, reporting accuracy alongside the share of trainable parameters each approach uses.',
+      },
+      {
+        heading: 'Result',
+        body: 'The soft-prompt model trains only ~200k parameters — 0.78–0.94% of the trainable parameters of full fine-tuning (20–25M). It improves substantially over the lightweight baselines on ScienceQA and SciQ, while remaining well below the full fine-tuned model.',
+      },
+      {
+        heading: 'Limitations & next step',
+        body: 'Gains are shown on two science-QA benchmarks; the “parameter ratio” is a tunable-footprint measure, not a wall-clock or GPU-cost measurement. The DEFINES project extends this line into multimodal math reasoning.',
+      },
+    ],
+    gallery: [
+      {
+        src: '/projects/llm-performance.png',
+        alt: 'Model accuracy comparison on ScienceQA and SciQ benchmarks',
+        caption:
+          'Model accuracy on ScienceQA and SciQ. The soft-prompt model trains only 200k parameters — 0.78–0.94% of full fine-tuning’s trainable parameters — and improves over lightweight baselines, but remains well below the full fine-tuned model.',
+      },
+    ],
+  },
+  {
     id: 'proj-stent-marker',
     mediaKind: 'clinical',
     mediaLabel: 'QCA REVIEW',
@@ -656,117 +770,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 'proj-llm',
-    mediaKind: 'research',
-    mediaLabel: 'BENCHMARK / FIGURE 01',
-    title: 'Mitigating LLM Hallucinations in Scientific Q&A',
-    subtitle: 'PEFT · Soft Prompting · KG-RAG',
-    period: '2023 – 2024',
-    status: 'Completed',
-    featured: true,
-    mediaFit: 'contain',
-    collaboration: 'University of Toronto, in collaboration with the MIT ChatTutor team — MSIT/IITP Government Fellowship',
-    description:
-      'Reduced factual hallucination in LLMs deployed for university-level physics Q&A (MIT ChatTutor, 6.2410). Core constraint: the solution had to be efficient enough for the service to self-host. Implemented PEFT + soft prompting using only 0.78–0.94% of full fine-tuning’s trainable parameters (200k vs. 20–25M); the approach improved on lightweight baselines but remained below full fine-tuning. Extended with a physics ontology mapped to a Chain-of-Knowledge KG-RAG baseline — embedding symbolic domain constraints directly into generation. Evaluated on ScienceQA and SciQ.',
-    metrics: [
-      { label: 'Param reduction', value: '0.78–0.94% of FT params' },
-      { label: 'Datasets',        value: 'ScienceQA · SciQ' },
-      { label: 'RAG baseline',    value: 'Chain-of-Knowledge' },
-    ],
-    stack: ['Python', 'PyTorch', 'LLMs', 'PEFT', 'KG-RAG', 'HuggingFace'],
-    caseStudy: [
-      {
-        heading: 'Research problem',
-        body: 'University-level physics Q&A (MIT ChatTutor, 6.2410) needs answers that are factually reliable, but a hallucinated fact can mislead a student. The added constraint: the fix had to be light enough for the service to self-host, so full fine-tuning of a large model was off the table.',
-      },
-      {
-        heading: 'My contribution',
-        body: 'I implemented the parameter-efficient tuning (PEFT + soft prompting) and built the physics-ontology KG-RAG layer that grounds generation in symbolic domain constraints (Chain-of-Knowledge).',
-      },
-      {
-        heading: 'Method',
-        body: 'Soft prompts and PEFT adapters instead of full fine-tuning, plus a knowledge-graph retrieval layer mapped from a physics ontology so the model retrieves structured constraints rather than free text.',
-      },
-      {
-        heading: 'Evaluation & baselines',
-        body: 'Evaluated on ScienceQA and SciQ against zero-shot, retrieval, and full fine-tuning baselines, reporting accuracy alongside the share of trainable parameters each approach uses.',
-      },
-      {
-        heading: 'Result',
-        body: 'The soft-prompt model trains only ~200k parameters — 0.78–0.94% of the trainable parameters of full fine-tuning (20–25M). It improves substantially over the lightweight baselines on ScienceQA and SciQ, while remaining well below the full fine-tuned model.',
-      },
-      {
-        heading: 'Limitations & next step',
-        body: 'Gains are shown on two science-QA benchmarks; the “parameter ratio” is a tunable-footprint measure, not a wall-clock or GPU-cost measurement. The DEFINES project extends this line into multimodal math reasoning.',
-      },
-    ],
-    gallery: [
-      {
-        src: '/projects/llm-performance.png',
-        alt: 'Model accuracy comparison on ScienceQA and SciQ benchmarks',
-        caption:
-          'Model accuracy on ScienceQA and SciQ. The soft-prompt model trains only 200k parameters — 0.78–0.94% of full fine-tuning’s trainable parameters — and improves over lightweight baselines, but remains well below the full fine-tuned model.',
-      },
-    ],
-  },
-  {
-    id: 'proj-defines',
-    mediaKind: 'product',
-    title: 'DEFINES — Hallucination Suppression in Multimodal Math Reasoning',
-    subtitle: 'Multi-agent VLM · LangGraph · Knowledge-graph retrieval',
-    period: '2025 – Present',
-    status: 'Ongoing',
-    featured: true,
-    collaboration: 'DEFINES LAB — Independent Research (continuation of the Toronto work)',
-    description:
-      'An ongoing independent extension of the Toronto hallucination research into the multimodal mathematics domain. A LangGraph-based multi-agent workflow pairs domain-specialized problem generation with knowledge-graph-based structured retrieval to constrain a VLM toward verifiable reasoning, with a self-built PyTorch OCR pipeline feeding the system. The research powers DEFINES, a live AI problem-bank platform for Korean mathematics teachers — scanned test papers are OCR-digitized into clean LaTeX, then AI agents generate variations and step-by-step solutions.',
-    links: [{ label: 'Live — defines-lab.com (Korean)', href: 'https://defines-lab.com/' }],
-    metrics: [
-      { label: 'Orchestration', value: 'Multi-agent' },
-      { label: 'Retrieval',     value: 'KG-structured' },
-      { label: 'Status',        value: 'Ongoing' },
-    ],
-    stack: ['Python', 'PyTorch', 'LangGraph', 'VLM', 'Knowledge Graphs', 'OCR'],
-    caseStudy: [
-      {
-        heading: 'Research problem',
-        body: 'Vision-language models are strong at reading math but prone to plausible-looking wrong reasoning. DEFINES asks whether structured retrieval and multi-agent decomposition can push a VLM toward verifiable, step-checkable solutions in the multimodal mathematics domain.',
-      },
-      {
-        heading: 'My contribution',
-        body: 'I designed the LangGraph multi-agent workflow, the knowledge-graph retrieval schema the agents query, and the self-built PyTorch OCR pipeline that turns scanned test papers into clean LaTeX for the system to reason over. The agents extract formulas from scanned exams and check them against a curriculum knowledge graph. I prepared formula-level ground truth to evaluate this step.',
-      },
-      {
-        heading: 'Method',
-        body: 'A LangGraph workflow pairs domain-specialized problem generation with knowledge-graph-structured retrieval to constrain the VLM, with a human-in-the-loop step for curriculum alignment and item QC.',
-      },
-      {
-        heading: 'Result & status',
-        body: 'The research powers DEFINES, a live problem-bank platform for Korean mathematics teachers: scanned papers are OCR-digitized to LaTeX, then agents generate variations and step-by-step solutions. Ongoing independent research — an extension of the Toronto hallucination work.',
-      },
-    ],
-    gallery: [
-      {
-        src: '/projects/defines-home.png',
-        alt: 'DEFINES Math landing page — an AI partner for Korean mathematics teachers',
-        caption:
-          'The live platform at defines-lab.com: “an AI partner for math teachers.” A scanned test paper becomes a searchable problem DB — the Input Scan → AI Processing → Output flow shown here is the production face of the research pipeline.',
-      },
-      {
-        src: '/projects/defines-extract.png',
-        alt: 'DEFINES problem-extraction workspace: upload, detection/OCR, save to personal DB',
-        caption:
-          'The problem-extraction workspace, powered by the self-built PyTorch OCR pipeline: teachers upload a test-paper image or PDF, problem regions are auto-detected, each problem is OCR-converted to clean LaTeX, and the results are saved to a personal problem DB.',
-      },
-      {
-        src: '/projects/defines-problems.png',
-        alt: 'DEFINES problem-bank explorer with source tree of national mock exams and school exams',
-        caption:
-          'The problem-bank explorer: problems are organized by source (KICE mock exams and CSAT, school exams by region) and by curriculum unit — the structured organization that the knowledge-graph retrieval layer is built on.',
-      },
-    ],
-  },
-  {
     id: 'proj-outcomes',
     mediaKind: 'research',
     mediaLabel: 'VALIDATION / FIGURE 01',
@@ -794,7 +797,7 @@ export const projects: Project[] = [
         src: '/projects/cvd-roc.jpg',
         alt: 'Random-forest ROC curves across tenfold cross-validation, mean AUC 0.83',
         caption:
-          'Discrimination of the cardiovascular-disease risk model (Scientific Reports, 2024): random-forest ROC across tenfold cross-validation, mean AUC 0.83 ± 0.02, holding to 0.72 on the independent external cohort — one of the three outcomes modelled with this pipeline.',
+          'Discrimination of the cardiovascular-disease risk model (Scientific Reports, 2024): random-forest ROC across tenfold cross-validation, mean AUC 0.83 ± 0.02, falling to 0.72 on the independent external cohort — one of the three outcomes modelled with this pipeline.',
       },
       {
         src: '/projects/cvd-importance.jpg',
